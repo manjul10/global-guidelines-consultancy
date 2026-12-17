@@ -8,6 +8,7 @@ export interface InquiryInput {
   company?: string;
   serviceOfInterest?: string;
   message: string;
+  studentId?: string;
 }
 
 export async function createInquiry(data: InquiryInput) {
@@ -20,6 +21,7 @@ export async function createInquiry(data: InquiryInput) {
       serviceOfInterest: data.serviceOfInterest || null,
       message: data.message,
       status: "NEW",
+      studentId: data.studentId || null,
     },
   });
 

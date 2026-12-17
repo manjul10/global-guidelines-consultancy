@@ -17,7 +17,6 @@ import {
   Award,
   Layers,
   ChevronRight,
-  ShieldCheck,
   UploadCloud,
   Clock,
   Sparkles,
@@ -407,11 +406,6 @@ export default function StudyAbroadPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           {/* Left Column: Bold Typography & Tagline */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="inline-flex items-center space-x-2 bg-blue-50 text-brand-navy px-3.5 py-1 rounded-full text-xs font-bold border border-blue-100">
-              <ShieldCheck className="w-3.5 h-3.5 text-brand-red" />
-              <span>MOEST Approval No: 1459 Verified</span>
-            </div>
-
             <h1 className="text-4xl sm:text-6xl font-black text-slate-950 tracking-tight leading-none">
               Study Abroad
             </h1>
@@ -464,7 +458,7 @@ export default function StudyAbroadPage() {
             Study Abroad - Start your journey with Global Guidelines
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Embark on a transformative journey with Global Guidelines' Study Abroad services. As an officially verified (MOEST Approval No. 1459, Reg No: 168812/73/074) premier overseas education consultancy in Nepal, we guide you to global education excellence. Explore diverse opportunities with Global Guidelines study abroad and open doors to a world-class education. Join us for personalized 1-on-1 counseling, university selection, IELTS & PTE preparation, and end-to-end visa filing.
+            Embark on a transformative journey with Global Guidelines' Study Abroad services. As an officially verified premier overseas education consultancy in Nepal, we guide you to global education excellence. Explore diverse opportunities with Global Guidelines study abroad and open doors to a world-class education. Join us for personalized 1-on-1 counseling, university selection, IELTS & PTE preparation, and end-to-end visa filing.
           </p>
         </div>
       </section>

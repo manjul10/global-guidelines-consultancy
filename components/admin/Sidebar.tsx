@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ADMIN_COMING_SOON } from "@/lib/admin/comingSoon";
 import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
@@ -82,6 +83,11 @@ export default function AdminSidebar({ onNavigate }: { onNavigate?: () => void }
             >
               <Icon className="w-4 h-4 flex-shrink-0" />
               <span>{item.label}</span>
+              {ADMIN_COMING_SOON.has(item.href) && (
+                <span className="ml-auto text-[9px] font-bold uppercase tracking-wider bg-amber-400/15 text-amber-300 px-1.5 py-0.5 rounded">
+                  Soon
+                </span>
+              )}
             </Link>
           );
         })}

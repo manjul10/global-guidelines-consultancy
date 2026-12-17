@@ -48,8 +48,9 @@ export default function PublicHeader() {
 
           {/* Right: Quick Utility Links */}
           <div className="hidden md:flex items-center space-x-4 text-[11px] text-slate-600 font-medium">
-            <Link href="/team" className="hover:text-brand-navy transition">
+            <Link href="/coming-soon/careers" className="hover:text-brand-navy transition">
               Careers at Global Guidelines
+              <span className="ml-1 text-[9px] font-bold uppercase tracking-wider bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">Soon</span>
             </Link>
             <span className="text-slate-300">|</span>
             <Link
@@ -61,17 +62,18 @@ export default function PublicHeader() {
             </Link>
             <span className="text-slate-300">|</span>
             <Link
-              href="/login"
+              href="/student/login"
               className="text-slate-700 hover:text-brand-navy transition font-semibold"
             >
               Login As Student
             </Link>
             <span className="text-slate-300">|</span>
             <Link
-              href="/login"
+              href="/coming-soon/partner-portal"
               className="text-slate-700 hover:text-brand-navy transition font-semibold"
             >
               Login As Partner
+              <span className="ml-1 text-[9px] font-bold uppercase tracking-wider bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">Soon</span>
             </Link>
           </div>
         </div>
@@ -149,7 +151,17 @@ export default function PublicHeader() {
                     </div>
                   </Link>
                   <Link
-                    href="/services"
+                    href="/test-registration"
+                    className="flex items-start space-x-3 px-4 py-2.5 hover:bg-slate-50 transition"
+                  >
+                    <FileText className="w-4 h-4 text-brand-red mt-0.5 flex-shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">Test Registration</div>
+                      <div className="text-[11px] text-slate-500">IELTS, PTE, TOEFL, SAT & GRE seat booking</div>
+                    </div>
+                  </Link>
+                  <Link
+                    href="/mock-test"
                     className="flex items-start space-x-3 px-4 py-2.5 hover:bg-slate-50 transition"
                   >
                     <BookOpen className="w-4 h-4 text-brand-red mt-0.5 flex-shrink-0" />
@@ -410,6 +422,27 @@ export default function PublicHeader() {
             >
               <UploadCloud className="w-4 h-4" />
               <span>Upload Documents Online</span>
+            </Link>
+            <Link
+              href="/test-registration"
+              onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50 hover:text-brand-red transition"
+            >
+              Test Registration
+            </Link>
+            <Link
+              href="/mock-test"
+              onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50 hover:text-brand-red transition"
+            >
+              Book a Mock Test
+            </Link>
+            <Link
+              href="/student/login"
+              onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50 hover:text-brand-red transition"
+            >
+              Student Login
             </Link>
           </div>
 

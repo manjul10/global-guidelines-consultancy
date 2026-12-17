@@ -1,6 +1,7 @@
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 generator client {
@@ -118,7 +119,22 @@ model Inquiry {
   serviceOfInterest String?
   message           String
   status            String   @default("NEW") // NEW | CONTACTED | QUALIFIED | ARCHIVED
+  studentId         String?
+  student           Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
   createdAt         DateTime @default(now())
+
+  @@index([studentId])
+}
+
+model Student {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  phone        String?
+  passwordHash String
+  inquiries    Inquiry[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
 
 model MediaAsset {

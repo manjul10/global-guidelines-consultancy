@@ -212,7 +212,7 @@ export default function ArticleForm({ initialData }: { initialData?: ArticleData
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-navy focus:outline-none"
               />
               <p className="text-[10px] text-slate-400 mt-1">
-                Tip: Upload files in the Media Library to get an instant image URL.
+                Tip: Paste a link to any online image. Media Library uploads are coming soon.
               </p>
             </div>
 

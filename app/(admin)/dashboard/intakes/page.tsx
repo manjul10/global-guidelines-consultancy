@@ -1,7 +1,12 @@
+import AdminComingSoon from "@/components/admin/AdminComingSoon";
+import { ADMIN_COMING_SOON } from "@/lib/admin/comingSoon";
 import { getHeroSetting, getAllIntakeTracks } from "@/lib/modules/intakes/service";
 import IntakeManager from "@/components/admin/IntakeManager";
 
 export default async function AdminIntakesPage() {
+  if (ADMIN_COMING_SOON.has("/dashboard/intakes")) {
+    return <AdminComingSoon title="Hero Intake Tracks" description="Editing the homepage intake tracks from the dashboard is coming soon. The current tracks stay live on the website." />;
+  }
   const [setting, tracks] = await Promise.all([
     getHeroSetting(),
     getAllIntakeTracks(),

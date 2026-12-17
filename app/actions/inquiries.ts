@@ -2,6 +2,7 @@
 
 import { createInquiry } from "@/lib/modules/inquiries/service";
 import { z } from "zod";
+import { getCurrentStudent } from "@/lib/student/session";
 
 const inquirySchema = z.object({
   name: z.string().min(2, "Full name must be at least 2 characters"),
@@ -23,12 +24,15 @@ export async function submitInquiryAction(formData: FormData) {
 
     const validated = inquirySchema.parse(rawData);
 
+    const student = await getCurrentStudent();
+
     const inquiry = await createInquiry({
       name: validated.name,
       email: validated.email,
       phone: validated.phone,
       serviceOfInterest: validated.destination,
       message: validated.message,
+      studentId: student?.id,
     });
 
     return { success: true, id: inquiry.id };

@@ -1,8 +1,6 @@
 import { prisma } from "@/lib/db/prisma";
-import fs from "fs/promises";
 import path from "path";
-
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+import { savePublicFile } from "@/lib/storage/files";
 
 export async function getAllMediaAssets() {
   return await prisma.mediaAsset.findMany({
@@ -12,9 +10,6 @@ export async function getAllMediaAssets() {
 }
 
 export async function saveMediaAsset(file: File, uploaderId: string) {
-  // 1. Ensure directory exists
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-
   // 2. Validate MIME type & Extension
   const allowedMime = [
     "image/jpeg",
@@ -58,12 +53,9 @@ export async function saveMediaAsset(file: File, uploaderId: string) {
   // 5. Generate unique clean filename
   const cleanBase = path.basename(file.name, ext).replace(/[^a-zA-Z0-9_-]/g, "_").substring(0, 32);
   const uniqueName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}_${cleanBase}${ext}`;
-  const filePath = path.join(UPLOAD_DIR, uniqueName);
 
-  // 6. Write to disk
-  await fs.writeFile(filePath, buffer);
-
-  const publicUrl = `/uploads/${uniqueName}`;
+  // 6. Store the file (Vercel Blob in production, public/uploads locally)
+  const publicUrl = await savePublicFile(uniqueName, buffer, file.type);
 
   // 6. Record in DB
   const asset = await prisma.mediaAsset.create({

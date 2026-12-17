@@ -5,12 +5,10 @@ import Link from "next/link";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
-  Plane,
   ArrowRight,
   ShieldCheck,
   UploadCloud,
   CheckCircle2,
-  ChevronDown,
   Globe2,
   MapPin,
 } from "lucide-react";
@@ -569,6 +567,13 @@ export default function HeroTakeoffExperience() {
     wingsTex.flipY = false;
     wingsTex.colorSpace = THREE.SRGBColorSpace;
 
+    // Intro clock starts once the real airliner is in (or after a fallback), so the takeoff is never flown by the placeholder
+    let introStart = Infinity;
+    const startIntro = () => {
+      if (introStart === Infinity) introStart = performance.now();
+    };
+    const introFallback = window.setTimeout(startIntro, 2500);
+
     const gltfLoader = new GLTFLoader();
     gltfLoader.load(
       "/models/airplane.glb",
@@ -622,10 +627,12 @@ export default function HeroTakeoffExperience() {
 
         airlinerHolder.clear();
         airlinerHolder.add(airplanePivot);
+        startIntro();
       },
       undefined,
       (err) => {
         console.warn("GLB load note:", err);
+        startIntro();
       }
     );
 
@@ -705,12 +712,16 @@ export default function HeroTakeoffExperience() {
     // -------------------------------------------------------------
     // UNIFIED CONTINUOUS TRAJECTORY (NO CLIPPING, NO PENETRATION)
     // -------------------------------------------------------------
+    // Orbit sits AHEAD of the climb-out (plane exits at z=-70), so plane and camera keep flying forward into orbit
+    const ORBIT_Z = -100;
+    const HIDDEN_EARTH = new THREE.Vector3(0, -40, -165);
+
     function getOrbitPoint(angle: number, targetEarthY: number): THREE.Vector3 {
       // Safe orbital altitude comfortably above atmosphere (4.55) & clouds (4.25)
       const r = earthRadius + 1.25; // 5.45 units
       const x = Math.sin(angle) * (r * 1.18);
       const y = targetEarthY + 0.85 + Math.sin(angle * 0.8 + 0.4) * (r * 0.35);
-      const z = -8.5 + Math.cos(angle) * (r * 1.08);
+      const z = ORBIT_Z + Math.cos(angle) * (r * 1.08);
       return new THREE.Vector3(x, y, z);
     }
 
@@ -720,7 +731,7 @@ export default function HeroTakeoffExperience() {
       let camPos = new THREE.Vector3();
       let lookTarget = new THREE.Vector3();
       let planeScale = 1.0;
-      let earthPos = new THREE.Vector3(0, -35, -30);
+      let earthPos = HIDDEN_EARTH.clone();
       let earthScale = 0.5;
       let contrailOpacity = 0.0;
       let runwayY = 0;
@@ -734,7 +745,7 @@ export default function HeroTakeoffExperience() {
         nextPos.set(0, 0.75, z - 1.0);
         camPos.set(0, 4.4, z + 16.5);
         lookTarget.set(0, 0.75, z - 16.0);
-        earthPos.set(0, -35, -30);
+        earthPos.copy(HIDDEN_EARTH);
         earthScale = 0.5;
         runwayY = 0;
         planeScale = 1.0;
@@ -758,7 +769,7 @@ export default function HeroTakeoffExperience() {
         camPos.set(x * 0.5, 4.0 + (liftY - 0.75) * 0.7, z + 14.0);
         lookTarget.set(x * 0.7, liftY * 0.9, z - 15.0);
 
-        earthPos.set(0, THREE.MathUtils.lerp(-35, -15, u), THREE.MathUtils.lerp(-30, -18, u));
+        earthPos.copy(HIDDEN_EARTH);
         earthScale = THREE.MathUtils.lerp(0.5, 0.75, u);
         runwayY = -u * 15.0;
         planeScale = 1.0;
@@ -769,10 +780,12 @@ export default function HeroTakeoffExperience() {
         const s = (p - 0.60) / 0.40;
         const targetEarthY = -0.5;
 
+        // Globe rises over the horizon ahead early in this stage so the sky is never empty
+        const rise = 1 - Math.pow(1 - s, 3);
         earthPos.set(
           0,
-          THREE.MathUtils.lerp(-15, targetEarthY, s),
-          THREE.MathUtils.lerp(-18, -8.5, s)
+          THREE.MathUtils.lerp(HIDDEN_EARTH.y, targetEarthY, rise),
+          THREE.MathUtils.lerp(HIDDEN_EARTH.z, ORBIT_Z, rise)
         );
         earthScale = THREE.MathUtils.lerp(0.75, 1.0, s);
 
@@ -783,14 +796,14 @@ export default function HeroTakeoffExperience() {
         const orbitAngle = time * 0.25 + s * (Math.PI * 1.5);
         const orbitPlane = getOrbitPoint(orbitAngle, targetEarthY);
         const orbitPlaneNext = getOrbitPoint(orbitAngle + 0.04, targetEarthY);
-        const orbitCam = new THREE.Vector3(0, 2.2, 12.0);
-        const orbitTarget = new THREE.Vector3(0, targetEarthY, -8.5);
+        const orbitCam = new THREE.Vector3(0, 2.2, ORBIT_Z + 20.5);
+        const orbitTarget = new THREE.Vector3(0, targetEarthY, ORBIT_Z);
 
         const smoothS = Math.min(s * 1.25, 1.0);
         planePos.lerpVectors(exitPlane, orbitPlane, smoothS);
         nextPos.lerpVectors(new THREE.Vector3(0, 15.0, -75.0), orbitPlaneNext, smoothS);
         camPos.lerpVectors(exitCam, orbitCam, smoothS);
-        lookTarget.lerpVectors(exitTarget, orbitTarget, s);
+        lookTarget.lerpVectors(exitTarget, orbitTarget, rise);
 
         // Anti-penetration safety clamp: airplane strictly remains outside atmosphere & clouds
         const toEarth = planePos.clone().sub(earthPos);
@@ -826,6 +839,22 @@ export default function HeroTakeoffExperience() {
     let lastTime = performance.now();
     let smoothedProgress = 0;
     let lastReportedPhase = "runway";
+    const RUNWAY_HOLD_MS = 0;
+    // Per-stage timing with matched speeds at each boundary: the plane is already rolling when it appears, accelerates into a steady climb, then eases into orbit
+    const ROLL_S = 1.0;
+    const CRUISE_SPEED = (0.25 * 1.4) / ROLL_S;
+    const CLIMB_S = 0.35 / CRUISE_SPEED;
+    const ORBIT_S = (2 * 0.4) / CRUISE_SPEED;
+    const introProgress = (e: number) => {
+      if (e < ROLL_S) {
+        const u = e / ROLL_S;
+        return 0.25 * (0.6 * u + 0.4 * u * u);
+      }
+      if (e < ROLL_S + CLIMB_S) return 0.25 + (e - ROLL_S) * CRUISE_SPEED;
+      const w = Math.min((e - ROLL_S - CLIMB_S) / ORBIT_S, 1);
+      return 0.6 + 0.4 * (1 - (1 - w) ** 2);
+    };
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
@@ -834,16 +863,9 @@ export default function HeroTakeoffExperience() {
       lastTime = now;
       const time = now / 1000;
 
-      let rawProgress = 0;
-      if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        const total = containerRef.current.offsetHeight - window.innerHeight;
-        if (total > 0) {
-          rawProgress = Math.min(Math.max(-rect.top / total, 0), 1);
-        }
-      }
-
-      smoothedProgress += (rawProgress - smoothedProgress) * Math.min(delta * 9, 1);
+      // Takeoff plays once on load, then holds at p=1 where the orbit keeps moving with `time`
+      const elapsed = Math.max((now - introStart - RUNWAY_HOLD_MS) / 1000, 0);
+      smoothedProgress = reducedMotion ? 1 : introProgress(elapsed);
 
       let currentPhase: "runway" | "takeoff" | "orbit" = "runway";
       if (smoothedProgress >= 0.72) {
@@ -928,6 +950,7 @@ export default function HeroTakeoffExperience() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      window.clearTimeout(introFallback);
       window.removeEventListener("resize", handleResize);
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
@@ -936,22 +959,16 @@ export default function HeroTakeoffExperience() {
     };
   }, []);
 
-  const scrollToHeroContent = () => {
-    if (!containerRef.current) return;
-    const targetScroll = containerRef.current.offsetTop + containerRef.current.offsetHeight * 0.6;
-    window.scrollTo({ top: targetScroll, behavior: "smooth" });
-  };
-
   return (
-    <div ref={containerRef} className="relative w-full min-h-[300vh] bg-slate-950 text-white">
-      {/* Sticky 3D Canvas Viewport */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+    <div ref={containerRef} className="relative w-full bg-slate-950 text-white">
+      <div className="relative h-screen w-full overflow-hidden flex items-center justify-center">
         {/* Three.js Canvas Container */}
         <div ref={canvasContainerRef} className="absolute inset-0 w-full h-full z-0" />
 
         {/* Cinematic Atmospheric Vignette */}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/70 pointer-events-none z-10" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(6,14,26,0.9)_100%)] pointer-events-none z-10" />
+
 
         {/* ========================================================================= */}
         {/* SCREEN 1: PRE-TAKEOFF RUNWAY HUD (Visible ONLY in "runway" phase)         */}
@@ -971,24 +988,11 @@ export default function HeroTakeoffExperience() {
                 <span className="text-brand-red">World Universities</span>
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto font-medium drop-shadow leading-relaxed">
-                Your international study journey begins on this runway. Scroll down to accelerate, take off, and explore top destination universities.
+                Your international study journey begins on this runway. Cleared for takeoff to top destination universities.
               </p>
             </div>
           </div>
 
-          {/* Bottom Prompt: Scroll Down */}
-          <div className="max-w-md mx-auto text-center space-y-2 pointer-events-auto pb-10 sm:pb-14">
-            <button
-              onClick={scrollToHeroContent}
-              className="inline-flex flex-col items-center space-y-2 text-xs font-semibold text-white/90 hover:text-white transition group cursor-pointer"
-            >
-              <div className="flex items-center space-x-2 bg-brand-navy-950/85 px-5 py-2.5 rounded-full border border-white/20 backdrop-blur-md shadow-2xl group-hover:border-brand-red group-hover:bg-brand-navy-900 transition">
-                <Plane className="w-4 h-4 text-brand-red fill-brand-red transition transform -rotate-45" />
-                <span className="font-bold tracking-wide text-white text-xs sm:text-sm">Scroll Down</span>
-              </div>
-              <ChevronDown className="w-4 h-4 text-white/70 animate-bounce" />
-            </button>
-          </div>
         </div>
 
         {/* ========================================================================= */}
@@ -1048,7 +1052,7 @@ export default function HeroTakeoffExperience() {
                   Official Admissions & Airtight Visa Filing
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-xl mt-1 leading-relaxed">
-                  MOEST Approval No. 1459 verified documentation, direct university tie-ups, and embassy interview coaching with 98.4% success.
+                  Verified documentation, direct university tie-ups, and embassy interview coaching with 98.4% success.
                 </p>
               </div>
             </div>

@@ -46,6 +46,9 @@ const TARGET_COUNTRIES = [
   "Undecided / Exploring Options",
 ];
 
+// Vercel limits one request body to 4.5 MB; keep a little headroom for the form fields
+const MAX_TOTAL_UPLOAD_BYTES = 4 * 1024 * 1024;
+
 export default function StudentDocumentUploadPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -96,6 +99,15 @@ export default function StudentDocumentUploadPage() {
       return;
     }
 
+    // Hosting limit: one submission can carry about 4.5 MB in total
+    const totalBytes = files.reduce((sum, item) => sum + item.file.size, 0);
+    if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
+      setErrorMsg(
+        `Your files add up to ${(totalBytes / 1024 / 1024).toFixed(1)} MB. Online uploads are limited to 4 MB in total, so please submit them in smaller batches or send larger files to us on WhatsApp.`
+      );
+      return;
+    }
+
     try {
       setIsSubmitting(true);
       const formData = new FormData();
@@ -116,6 +128,9 @@ export default function StudentDocumentUploadPage() {
         body: formData,
       });
 
+      if (res.status === 413) {
+        throw new Error("These files are too large to send at once. Please upload them in smaller batches (4 MB in total).");
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || "Failed to submit documents");
@@ -212,7 +227,7 @@ export default function StudentDocumentUploadPage() {
         <div className="text-center space-y-4">
           <div className="inline-flex items-center space-x-2 bg-brand-navy/5 border border-brand-navy/15 text-brand-navy px-3.5 py-1.5 rounded-full text-xs font-bold">
             <ShieldCheck className="w-4 h-4 text-brand-red" />
-            <span>MOEST Reg. 1459 • Secure Student Document Portal</span>
+            <span>Secure Student Document Portal</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-brand-navy tracking-tight">
@@ -353,7 +368,7 @@ export default function StudentDocumentUploadPage() {
                   Click to select or drag and drop your files
                 </div>
                 <p className="text-xs text-slate-400">
-                  PDF, JPG, PNG, DOCX up to 25MB each (Transcripts, Passport scan, IELTS/PTE scorecard)
+                  PDF, JPG, PNG, DOCX, up to 4MB in total per upload (Transcripts, Passport scan, IELTS/PTE scorecard)
                 </p>
               </div>
 
@@ -439,7 +454,7 @@ export default function StudentDocumentUploadPage() {
           <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-2 text-xs text-slate-500">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Strictly confidential. Encrypted storage under MOEST compliance.</span>
+              <span>Strictly confidential. Encrypted storage.</span>
             </div>
 
             <button

@@ -1,7 +1,12 @@
+import AdminComingSoon from "@/components/admin/AdminComingSoon";
+import { ADMIN_COMING_SOON } from "@/lib/admin/comingSoon";
 import { getAllMediaAssets } from "@/lib/modules/media/service";
 import MediaUploader from "@/components/admin/MediaUploader";
 
 export default async function AdminMediaPage() {
+  if (ADMIN_COMING_SOON.has("/dashboard/media")) {
+    return <AdminComingSoon title="Media Library" description="The shared media library is coming soon. Images can still be added inside articles and the other editors." />;
+  }
   const assets = await getAllMediaAssets();
 
   return (

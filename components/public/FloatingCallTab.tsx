@@ -41,7 +41,7 @@ export default function FloatingCallTab() {
                 Speak with a Senior Advisor
               </h3>
               <p className="text-xs text-slate-500">
-                MOEST Approved No: 1459 verified counselors ready to evaluate your transcripts and visa eligibility.
+                Verified counselors ready to evaluate your transcripts and visa eligibility.
               </p>
             </div>
 

@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db/prisma";
-import fs from "fs/promises";
+import { getCurrentStudent } from "@/lib/student/session";
 import path from "path";
 import crypto from "crypto";
 import { revalidatePath } from "next/cache";
-
-const UPLOAD_BASE = path.join(process.cwd(), "public", "uploads", "student-documents");
+import { saveStudentDocument } from "@/lib/storage/files";
 
 // In-memory sliding-window IP rate limiter
 const ipSubmissions = new Map<string, number[]>();
@@ -113,8 +112,6 @@ export async function POST(req: NextRequest) {
     // Prepare upload directory with sanitized alphanumeric name
     const sanitizedStudentName = name.replace(/[^a-zA-Z0-9]/g, "_").substring(0, 32);
     const studentFolder = `${refCode}_${sanitizedStudentName}`;
-    const uploadDir = path.join(UPLOAD_BASE, studentFolder);
-    await fs.mkdir(uploadDir, { recursive: true });
 
     // Collect and validate uploaded files
     const uploadedDocs: Array<{
@@ -183,11 +180,8 @@ export async function POST(req: NextRequest) {
         .replace(/[^a-zA-Z0-9_-]/g, "_")
         .substring(0, 36);
       const uniqueFilename = `${Date.now()}_${randomToken}_${safeBasename}${rawExt}`;
-      const filePath = path.join(uploadDir, uniqueFilename);
-
-      await fs.writeFile(filePath, buffer);
-
-      const publicUrl = `/uploads/student-documents/${studentFolder}/${uniqueFilename}`;
+      // Private Vercel Blob store in production (staff-only link), public/uploads locally
+      const publicUrl = await saveStudentDocument(`${studentFolder}/${uniqueFilename}`, buffer, file.type);
 
       uploadedDocs.push({
         filename: path.basename(file.name),
@@ -218,6 +212,7 @@ export async function POST(req: NextRequest) {
       .join("\n");
 
     // Save into Inquiry table
+    const student = await getCurrentStudent();
     const inquiry = await prisma.inquiry.create({
       data: {
         name,
@@ -227,6 +222,7 @@ export async function POST(req: NextRequest) {
         serviceOfInterest: `${targetCountry} - ${service}`,
         message: fullMessage,
         status: "NEW",
+        studentId: student?.id ?? null,
       },
     });
 
