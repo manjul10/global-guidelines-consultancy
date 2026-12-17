@@ -17,24 +17,35 @@
 ---
 
 ## 2. Technical Stack & Live Production Deployments
-- **Framework**: Next.js 14/15 (App Router), React 19, TypeScript
+- **Framework**: Next.js 14.2 (App Router), React 18, TypeScript
 - **Styling**: Tailwind CSS with custom brand palette, Lucide React icons
 - **3D Graphics Engine**: Three.js with GLTF Loader for procedural runway, commercial airliner, and orbital earth
-- **Database & ORM**: SQLite (`prisma/dev.db`) managed via Prisma ORM (`prisma/schema.prisma`)
-- **Authentication**: NextAuth.js (Credentials Provider with bcrypt passwords, JWT session)
+- **Database & ORM**: PostgreSQL via Prisma ORM (`prisma/schema.prisma`, migrations in `prisma/migrations/`)
+  - **Production**: Neon Postgres (Free plan) from the Vercel Marketplace, resource `global-guidelines-db`, region us-east-1. Vercel sets `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct, used by migrations).
+  - **Local development**: Docker container `gg-postgres-dev` (postgres:16-alpine) on `127.0.0.1:5433`, database `globalguidelines`; connection string lives in the gitignored `.env`.
+  - `npm run build` runs `prisma generate && prisma migrate deploy && next build`, so schema migrations apply automatically on every Vercel deploy.
+  - The old SQLite file `prisma/dev.db` is no longer used (kept only as a historical copy; `scripts/copy-sqlite-to-postgres.mjs` copied it into Postgres).
+- **File Uploads (Vercel Blob)** via `lib/storage/files.ts`:
+  - `gg-media` (public store, `BLOB_READ_WRITE_TOKEN`): team photos and media library files.
+  - `gg-student-docs` (private store, `DOCS_STORE_ID`, OIDC): student documents. Staff open them through `/api/admin/documents?path=...` (NextAuth login required).
+  - Without those env vars (local dev) files are written to `public/uploads/` as before.
+  - Vercel caps one request body at 4.5 MB, so the `/upload` page limits a submission to 4 MB in total. Larger files need direct browser-to-Blob uploads (not built yet).
+- **Authentication**: NextAuth.js (Credentials Provider with bcrypt passwords, JWT session) for staff. Students have a separate login (`/student/login`, HMAC-signed httpOnly cookie `gg_student`, signed with `NEXTAUTH_SECRET`).
 - **Default CMS Admin**:
   - Email: `admin@globalguidelines.com`
   - Password: `admin123`
 - **Git Repository**:
   - Remote: `https://github.com/manjul10/global-guidelines-consultancy.git`
-  - Active Branches: `master` (synchronized to `main`)
-  - Latest Commit: `a0a404f` - `style(theme): site-wide brand alignment, Royal Navy theme unification, and security headers hardening`
-- **Live Vercel Production Deployments**:
+  - Vercel production branch: `master` (a push to `master` deploys production automatically)
+  - Latest deploy commit (2026-12-17): `fddae49` - `feat: Postgres + Vercel Blob, student accounts, simpler homepage, faster hero`
+- **Live Vercel Production Deployments** (project `global-guidelines-consultancy`):
   - Primary Production URL: [https://global-guidelines.vercel.app/](https://global-guidelines.vercel.app/)
   - Secondary Production URL: [https://global-guidelines-consultancy.vercel.app/](https://global-guidelines-consultancy.vercel.app/)
-  - Direct Deployment: `https://global-guidelines-consultancy-kf774wuhw.vercel.app`
+  - Auto-updating URL: `https://consultancy-platform-three.vercel.app`
+  - The two main URLs are manual aliases: after each deploy, re-point them (see section 7) or they keep serving the previous deployment.
 - **Local Server**:
-  - `http://localhost:3000` via `npm run dev`
+  - Start the database: `docker start gg-postgres-dev`
+  - `http://localhost:3000` via `npm run dev`, or a production preview with `npm run build && npx next start -p 3005`
 
 ---
 
@@ -69,7 +80,7 @@
     - Nepal Red vertical stabilizer with the white sun & moon emblem.
     - Blue engine cowlings.
 - **Orbital Flight Dynamics & Globe**:
-  - Unified single-canvas takeoff progression controlled smoothly by scroll or mousewheel:
+  - Unified single-canvas takeoff that autoplays once on load like a video (no scroll control). The plane is already rolling when it appears (no runway hold); full intro is about 4.3 s, then the orbit keeps moving. Timing constants (`ROLL_S`, `CRUISE_SPEED`, `RUNWAY_HOLD_MS`) are near line 844. `prefers-reduced-motion` jumps straight to the orbit.
     - **Stage 1 (0 -> 25%)**: Runway roll and acceleration.
     - **Stage 2 (25 -> 60%)**: Aerodynamic rotation, wheel lift-off, and climbing turn with golden contrail ribbons.
     - **Stage 3 (60 -> 100%)**: Seamless transition into satellite orbit around the NASA Blue Marble Earth.
@@ -77,7 +88,7 @@
   - **Clean Earth**: Realistic Rayleigh atmospheric scattering shader; zero flight arrows, dotted arcs, or clutter on the globe surface.
 - **User Prompts**:
   - Top Radar: Clean bold sans text (`IN ORBIT: KATHMANDU (KTM) ➔ {DEST}`).
-  - Bottom Prompt: Frosted Brand Royal Navy pill (`bg-brand-navy-950/85`) with red airplane icon and clean text: `Scroll Down`.
+  - Bottom Prompt: Frosted Brand Royal Navy pill (`bg-brand-navy-950/85`) with red airplane icon.
 
 ---
 
@@ -102,16 +113,22 @@
 ---
 
 ## 6. Page Inventory & Theme Status
-- `/` - Clean white stats card (`MOEST #1459`), academic IELTS/PTE showcase card with Royal Navy registration container, destination visa rates, interactive 3D hero.
+- `/` - Homepage, kept short (Alfa Beta-style). Order: 3D hero -> Services ("Everything You Need, Under One Roof") -> Popular Destinations -> Student Visa Grants (testimonials) -> Why Choose Us -> Meet Your Counselors -> 6-Stage Journey -> FAQ -> Talk to a counselor. New section components live in `components/home/HomeSections.tsx`.
+  - Switched-off sections (not deleted) are controlled by the `HOME_SECTIONS` object at the top of `app/(public)/page.tsx`: course finder, upcoming intakes, test-prep highlight, student life gallery, latest insights, upload banner, and the Govt Approved / stats strip. Set a flag to `true` to show it again.
+- **MOEST approval badge**: shown in the footer only (removed elsewhere at the client's request).
 - `/study-abroad` - Comparison tables with Royal Navy `#0F2C59` headers, clean sans cost cells, 6-step visa roadmap, bottom counseling banner.
 - `/contact` - Comprehensive head office & branch directory, consultation booking form.
-- `/upload` - Dedicated student portal for uploading academic transcripts and passports with tracking reference IDs (`GG-DOC-XXXXX`).
+- `/upload` - Student document portal with tracking reference IDs (`GG-DOC-XXXXX`); files go to the private Blob store; 4 MB per submission.
+- `/test-registration` and `/mock-test` - Booking forms that create inquiries (prefilled when a student is logged in).
+- `/student/signup`, `/student/login`, `/student/account` - Student accounts; "My Requests" lists their bookings and uploads.
+- `/coming-soon/[feature]` - Placeholder pages for `careers` and `partner-portal` (linked from the top bar with "Soon" badges).
 - `/insights` & `/insights/[slug]` - Visa policy changes and education blogs with Brand Royal Navy CTA cards.
 - `/services` & `/services/[slug]` - Program catalogs and test preparation curriculum.
 - `/case-studies` & `/case-studies/[slug]` - Real student visa success stories.
 - `/team` - Leadership and certified counselor profiles.
-- `/login` - Clean white authentication card over Royal Navy gradient backdrop.
-- `/dashboard/*` - Responsive CMS studio with mobile off-canvas drawer and `logo-emblem-light.png` branding.
+- `/login` - Staff login (clean white authentication card over Royal Navy gradient backdrop).
+- `/dashboard/*` - Responsive CMS studio. Working: articles, services, case studies, testimonials, team, resources, inquiries. Shown as "Coming soon" (`lib/admin/comingSoon.ts`, Sidebar "Soon" badges): media library, intakes, celebrations.
+- **Missing pages (404)**: `/about`, Privacy Policy and Terms of Service (linked from the footer).
 
 ---
 
@@ -128,36 +145,27 @@
   npx tsc --noEmit
   npm run build
   ```
-- **Deploying to Vercel Production**:
+- **Deploying to Vercel Production** (Git-based):
   ```bash
   cd /home/crazzy/projects/consultancy-platform
-  mise exec node@25.9.0 -- vercel --prod --yes
-  mise exec node@25.9.0 -- vercel alias set <deployment-url> global-guidelines.vercel.app
-  mise exec node@25.9.0 -- vercel alias set <deployment-url> global-guidelines-consultancy.vercel.app
+  git push origin master          # Vercel builds and deploys production automatically
+  npx vercel ls --environment production   # wait for "Ready", note the new deployment URL
+  npx vercel alias set <deployment-url> global-guidelines.vercel.app
+  npx vercel alias set <deployment-url> global-guidelines-consultancy.vercel.app
   ```
-- **Pushing to Git**:
-  ```bash
-  cd /home/crazzy/projects/consultancy-platform
-  git push origin master && git push origin master:main
-  ```
+- **Database changes**: edit `prisma/schema.prisma`, run `npx prisma migrate dev --name <change>` locally (Docker Postgres), commit the new migration folder; the Vercel build applies it to Neon with `prisma migrate deploy`.
+- **Pulling Vercel env vars**: `vercel env pull` writes `.env.local`, which overrides `.env` and would point local dev at the production Neon database. Pull to a different file instead (e.g. `vercel env pull /tmp/vercel.env`).
 
 ---
 
-## 8. Upcoming Architecture Agenda: Document Storage Strategy (Cloud vs. Local / Database)
-> [!IMPORTANT]
-> **Priority Discussion for Next Session (Client Request)**:
-> In the upcoming session, we will evaluate and decide on the long-term production architecture for student document uploads: **Cloud Object Storage vs. Local Database / Server Storage**.
-
-### Key Factors to Discuss & Finalize:
-1. **Serverless Filesystem Persistence**:
-   - Currently, uploads write to the local directory `public/uploads/student-documents/`.
-   - On Vercel serverless production, the local filesystem is ephemeral (read-only / wiped on every deployment or cold start). Uploaded files on disk do not permanently persist unless connected to external persistent storage.
-2. **Cloud Storage Architecture (Recommended)**:
-   - **Cloudflare R2**: S3-compatible, zero egress fees, fast global CDN, simple API keys.
-   - **AWS S3 / Supabase Storage / Vercel Blob**: Standard enterprise object storage with automated backups and pre-signed private download URLs.
-3. **Database Storage (Alternative)**:
-   - Storing files directly as `BLOB` / Base64 in PostgreSQL / SQLite vs. storing metadata (file size, MIME, hash, upload timestamp) in Prisma and binary files in dedicated object storage.
-4. **Student Privacy & Access Control**:
-   - Transcripts, passports, and citizenship cards contain sensitive personal data (PII).
-   - Moving from public `/uploads/` paths to secure, authenticated counselor-only signed URLs (e.g., URLs expiring in 15 minutes for CMS admin review).
-
+## 8. Decisions & Open Items (updated 2026-12-17)
+- **Decided: document storage** = Vercel Blob. Public store for site media, private store for student documents with staff-only access (section 2). Resolved the earlier "cloud vs local/database" agenda item.
+- **Decided: database** = Neon Postgres in production, Docker Postgres locally.
+- **Open items**:
+  - Direct browser-to-Blob uploads so students can send files larger than 4 MB in one go.
+  - Team member photos in the CMS include placeholder images (e.g. a brain illustration and a manga drawing); replace with real photos in Dashboard -> Team Members.
+  - Only 2 articles are published.
+  - Build `/about`, Privacy Policy and Terms pages (currently 404).
+  - No login rate limiting on staff or student login.
+  - `NEXTAUTH_SECRET` is set for Production only; Preview deployments have no secret, so student login fails there.
+  - Admin features deferred to "coming soon": media library, intakes, celebrations, partner portal, careers, course & university matcher.

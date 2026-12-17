@@ -17,17 +17,17 @@
 ---
 
 ## 2. Technical Stack & Environment
-- **Framework**: Next.js 15 (App Router), React 19, TypeScript
+- **Framework**: Next.js 14.2 (App Router), React 18, TypeScript
 - **Styling**: Tailwind CSS with custom brand palette, Lucide React icons
-- **Database & ORM**: SQLite (`prisma/dev.db`) managed via Prisma ORM (`prisma/schema.prisma`)
-- **Authentication**: NextAuth.js (Credentials Provider with bcrypt passwords)
+- **Database & ORM**: PostgreSQL via Prisma ORM (`prisma/schema.prisma`). Production: Neon (Vercel Marketplace, `DATABASE_URL` + `DATABASE_URL_UNPOOLED`). Local: Docker container `gg-postgres-dev` on port 5433 (`docker start gg-postgres-dev`). The build runs `prisma migrate deploy`.
+- **Authentication**: NextAuth.js (Credentials Provider with bcrypt passwords) for staff; separate student accounts at `/student/login` (signed `gg_student` cookie)
 - **Default CMS Admin**:
   - Email: `admin@globalguidelines.com`
   - Password: `admin123`
-- **Server Ports & Tunneling**:
-  - Local Port: `http://localhost:3000`
-  - External ngrok Live Tunnel: active on port 3000
-- **File Uploads**: `/api/upload` endpoint writing to `public/uploads/`
+- **Server Ports**:
+  - Local Port: `http://localhost:3000` (`npm run dev`)
+- **File Uploads**: `lib/storage/files.ts`. On Vercel: public Blob store `gg-media` (team photos, media) and private Blob store `gg-student-docs` (student documents, opened by staff via `/api/admin/documents`). Locally (no Blob env vars): `public/uploads/`. Vercel limits a request to 4.5 MB, so `/upload` allows 4 MB per submission.
+- **Deployment**: Vercel project `global-guidelines-consultancy`; pushing to `master` deploys production. Re-point the manual aliases `global-guidelines.vercel.app` and `global-guidelines-consultancy.vercel.app` to the new deployment afterwards (see GEMINI.md section 7).
 
 ---
 
@@ -47,8 +47,9 @@
 
 ## 4. Platform Architecture & Key Routes
 ### Public Pages:
-- `/` - Homepage featuring authentic social gallery (`public/social/`), student visa ticker, MOEST approval badge, and study destination matrix.
-- `/about` - About Global Guidelines, mission, MOEST accreditation, leadership & counselor team.
+- `/` - Short homepage: 3D hero (autoplay takeoff), Services, Destinations, Testimonials, Why Choose Us, Counselors, 6-Stage Journey, FAQ, Talk to a counselor. Hidden sections are toggled with `HOME_SECTIONS` in `app/(public)/page.tsx`. MOEST badge appears in the footer only.
+- `/upload`, `/test-registration`, `/mock-test`, `/student/*`, `/coming-soon/[feature]` - Student document portal, test bookings, student accounts, and "coming soon" placeholders (careers, partner portal).
+- `/about` - Planned, not built yet (currently 404).
 - `/services` & `/services/[slug]` - Study destinations (UK, USA, Australia, Canada, Europe) and test preparation services.
 - `/case-studies` & `/case-studies/[slug]` - Visa grant stories and student admission milestones.
 - `/resources` - Downloadable visa document checklists, toolkits, and university guides.
@@ -64,7 +65,7 @@
 - `/dashboard/testimonials` - Student review and rating manager.
 - `/dashboard/team` - Counselor directory with direct one-click image upload.
 - `/dashboard/inquiries` - Master-detail student leads manager with responsive mobile drill-down.
-- `/dashboard/media` - Asset manager with copyable URLs for uploaded files.
+- `/dashboard/media`, `/dashboard/intakes`, `/dashboard/celebrations` - Shown as "Coming soon" for now (`lib/admin/comingSoon.ts`).
 
 ---
 
@@ -82,4 +83,5 @@
 ## 6. Development Precautions
 - **Never run `next build` concurrently while `next dev` is running**, as it overwrites `.next` webpack manifests and causes temporary chunk 404s.
 - Always use `revalidatePath` inside server actions when mutating data.
-- Ensure database paths and asset upload paths remain within the project tree.
+- Never write uploads straight to disk: use `lib/storage/files.ts` so they go to Vercel Blob in production.
+- Do not run `vercel env pull` into `.env.local` (it would point local dev at the production database); pull to another file.
