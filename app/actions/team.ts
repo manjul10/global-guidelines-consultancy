@@ -33,6 +33,7 @@ export async function saveTeamMemberAction(formData: FormData) {
       });
       revalidatePath("/dashboard/team");
       revalidatePath("/team");
+      revalidatePath("/about");
       revalidatePath("/");
       return { success: true, member: updated };
     } else {
@@ -46,6 +47,7 @@ export async function saveTeamMemberAction(formData: FormData) {
       });
       revalidatePath("/dashboard/team");
       revalidatePath("/team");
+      revalidatePath("/about");
       revalidatePath("/");
       return { success: true, member: created };
     }
@@ -63,6 +65,7 @@ export async function deleteTeamMemberAction(id: string) {
     await deleteTeamMember(id);
     revalidatePath("/dashboard/team");
     revalidatePath("/team");
+    revalidatePath("/about");
     revalidatePath("/");
     return { success: true };
   } catch (err: unknown) {

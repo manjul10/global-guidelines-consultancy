@@ -3,12 +3,14 @@ import Image from "next/image";
 import { getPublishedArticles } from "@/lib/modules/articles/service";
 import { Calendar, ArrowRight, BookOpen } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = {
-  title: "Insights & Visa Policy News",
+export const metadata = pageMetadata({
+  title: "Student Visa News & Study Abroad Guides",
   description:
-    "Stay informed with the latest international student visa guidelines, university application deadlines, and test prep tips from Global Guidelines.",
-};
+    "The latest student visa rules, university application deadlines and test prep tips for Nepali students, from the Global Guidelines team.",
+  path: "/insights",
+});
 
 export default async function InsightsPage() {
   const articles = await getPublishedArticles();

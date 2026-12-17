@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { getPublishedCaseStudies } from "@/lib/modules/case-studies/service";
 import { ArrowRight, Trophy } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = {
-  title: "Visa Success Stories & Case Studies",
+export const metadata = pageMetadata({
+  title: "Student Visa Success Stories",
   description:
-    "Explore how Global Guidelines Consultancy helps students overcome academic gaps, complex visa regulations, and win scholarships.",
-};
+    "How Global Guidelines students overcame study gaps and strict visa rules, won scholarships and got their student visas.",
+  path: "/case-studies",
+});
 
 export default async function CaseStudiesPage() {
   const caseStudies = await getPublishedCaseStudies();

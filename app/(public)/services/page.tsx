@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { getAllServices } from "@/lib/modules/services/service";
 import { GraduationCap, FileCheck, BookOpen, Plane, ArrowRight } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = {
-  title: "Consultancy & Visa Services",
+export const metadata = pageMetadata({
+  title: "Study Abroad & Visa Services",
   description:
-    "Comprehensive abroad study, university admissions, and visa guidance for USA, Australia, UK, Canada, and Europe.",
-};
+    "University admissions, scholarships, student visa documentation and IELTS/PTE preparation for the USA, UK, Australia, Canada and Europe.",
+  path: "/services",
+});
 
 const iconMap: Record<string, typeof GraduationCap> = {
   GraduationCap,

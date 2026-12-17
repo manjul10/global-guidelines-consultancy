@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getArticleBySlug, getAllArticles } from "@/lib/modules/articles/service";
 import { ArrowLeft, Calendar, User, Tag, ArrowRight } from "lucide-react";
 import { formatDate } from "@/lib/utils";
+import { SITE_URL, jsonLd, pageMetadata } from "@/lib/seo/site";
 
 export async function generateStaticParams() {
   const articles = await getAllArticles();
@@ -13,9 +14,20 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const article = await getArticleBySlug(params.slug);
   if (!article) return { title: "Article Not Found" };
-  return {
-    title: `${article.metaTitle || article.title} | Global Guidelines`,
+  const meta = pageMetadata({
+    title: article.metaTitle || article.title,
     description: article.metaDescription || article.excerpt,
+    path: `/insights/${article.slug}`,
+  });
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      type: "article",
+      publishedTime: article.publishedAt?.toISOString(),
+      modifiedTime: article.updatedAt.toISOString(),
+      ...(article.coverImageUrl ? { images: [{ url: article.coverImageUrl }] } : {}),
+    },
   };
 }
 
@@ -27,8 +39,22 @@ export default async function InsightDetailPage({ params }: { params: { slug: st
     ? article.tags.split(",").map((t) => t.trim()).filter(Boolean)
     : [];
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.metaTitle || article.title,
+    description: article.metaDescription || article.excerpt,
+    ...(article.coverImageUrl ? { image: [article.coverImageUrl] } : {}),
+    datePublished: (article.publishedAt ?? article.createdAt).toISOString(),
+    dateModified: article.updatedAt.toISOString(),
+    author: { "@type": "Organization", name: "Global Guidelines", url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    mainEntityOfPage: `${SITE_URL}/insights/${article.slug}`,
+  };
+
   return (
     <div className="py-16 bg-slate-50 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(articleSchema)} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <Link
           href="/insights"

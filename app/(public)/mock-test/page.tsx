@@ -1,7 +1,13 @@
 import TestBookingForm from "@/components/public/TestBookingForm";
 import { getCurrentStudent } from "@/lib/student/session";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = { title: "Book a Mock Test" };
+export const metadata = pageMetadata({
+  title: "IELTS & PTE Mock Test in Kathmandu",
+  description:
+    "Book a full computer-based IELTS or PTE mock test at our Putalisadak lab and get feedback on your score before the real exam.",
+  path: "/mock-test",
+});
 export const dynamic = "force-dynamic";
 
 export default async function Page() {

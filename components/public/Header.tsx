@@ -114,7 +114,8 @@ export default function PublicHeader() {
               onMouseEnter={() => handleMouseEnter("services")}
               onMouseLeave={handleMouseLeave}
             >
-              <button
+              <Link
+                href="/services"
                 className={`flex items-center space-x-1 px-3 py-2 text-sm font-semibold transition rounded-lg ${
                   pathname.startsWith("/services")
                     ? "text-[#0F2C59] font-bold"
@@ -123,7 +124,7 @@ export default function PublicHeader() {
               >
                 <span>Services</span>
                 <ChevronDown className="w-3.5 h-3.5 opacity-60 transition group-hover:rotate-180" />
-              </button>
+              </Link>
 
               {activeDropdown === "services" && (
                 <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 py-3 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
@@ -131,7 +132,7 @@ export default function PublicHeader() {
                     Our End-to-End Solutions
                   </div>
                   <Link
-                    href="/services"
+                    href="/services/abroad-study-university-admissions"
                     className="flex items-start space-x-3 px-4 py-2.5 hover:bg-slate-50 transition"
                   >
                     <GraduationCap className="w-4 h-4 text-brand-red mt-0.5 flex-shrink-0" />
@@ -141,7 +142,7 @@ export default function PublicHeader() {
                     </div>
                   </Link>
                   <Link
-                    href="/services"
+                    href="/services/visa-documentation-interview-prep"
                     className="flex items-start space-x-3 px-4 py-2.5 hover:bg-slate-50 transition"
                   >
                     <FileText className="w-4 h-4 text-brand-red mt-0.5 flex-shrink-0" />
@@ -326,9 +327,9 @@ export default function PublicHeader() {
               onMouseLeave={handleMouseLeave}
             >
               <Link
-                href="/team"
+                href="/about"
                 className={`flex items-center space-x-1 px-3 py-2 text-sm font-semibold transition rounded-lg ${
-                  pathname.startsWith("/team")
+                  pathname.startsWith("/about") || pathname.startsWith("/team")
                     ? "text-[#0F2C59] font-bold"
                     : "text-slate-800 hover:text-[#0F2C59]"
                 }`}
@@ -340,7 +341,7 @@ export default function PublicHeader() {
               {activeDropdown === "about" && (
                 <div className="absolute top-full -left-10 w-64 bg-white rounded-2xl shadow-2xl border border-slate-100 py-3 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
                   <Link
-                    href="/team"
+                    href="/about"
                     className="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-red transition"
                   >
                     Who We Are & Mission
@@ -407,6 +408,13 @@ export default function PublicHeader() {
               className="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50 hover:text-brand-red transition"
             >
               Insights & Visa Policies
+            </Link>
+            <Link
+              href="/about"
+              onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50 hover:text-brand-red transition"
+            >
+              About Us
             </Link>
             <Link
               href="/team"

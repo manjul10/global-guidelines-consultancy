@@ -23,7 +23,10 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { feature: string } }) {
   const f = FEATURES[params.feature as FeatureKey];
-  return { title: f ? `${f.title} · Coming Soon` : "Coming Soon" };
+  return {
+    title: f ? `${f.title} · Coming Soon` : "Coming Soon",
+    robots: { index: false, follow: true },
+  };
 }
 
 export default function ComingSoonPage({ params }: { params: { feature: string } }) {

@@ -1,11 +1,13 @@
 import ContactForm from "@/components/public/ContactForm";
 import { Phone, Mail, MapPin, Clock, ShieldCheck } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = {
-  title: "Contact Us & Book Free Counseling",
+export const metadata = pageMetadata({
+  title: "Contact Us & Book Free Counselling",
   description:
-    "Schedule an in-person or virtual consultation with senior education and visa counselors at Global Guidelines Consultancy.",
-};
+    "Visit our Putalisadak, Kathmandu office or call 01-4525327 to book a free study abroad counselling session with a senior counselor.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

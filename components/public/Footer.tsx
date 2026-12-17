@@ -53,33 +53,33 @@ export default function PublicFooter() {
             <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-white/10 pb-2">
               Study Destinations
             </h3>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-0.5 text-xs">
               <li>
-                <Link href="/services" className="hover:text-white transition flex items-center space-x-1.5">
+                <Link href="/study-abroad?country=USA" className="hover:text-white transition flex items-center space-x-1.5 py-2">
                   <span className="text-brand-red">▸</span>
                   <span>Study in USA (F-1 Student Visa)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition flex items-center space-x-1.5">
+                <Link href="/study-abroad?country=Australia" className="hover:text-white transition flex items-center space-x-1.5 py-2">
                   <span className="text-brand-red">▸</span>
                   <span>Study in Australia (Subclass 500)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition flex items-center space-x-1.5">
+                <Link href="/study-abroad?country=UK" className="hover:text-white transition flex items-center space-x-1.5 py-2">
                   <span className="text-brand-red">▸</span>
                   <span>Study in United Kingdom (Tier 4 / Student Route)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition flex items-center space-x-1.5">
+                <Link href="/study-abroad?country=Canada" className="hover:text-white transition flex items-center space-x-1.5 py-2">
                   <span className="text-brand-red">▸</span>
                   <span>Study in Canada (Study Permit & SDS)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition flex items-center space-x-1.5">
+                <Link href="/study-abroad?country=Europe" className="hover:text-white transition flex items-center space-x-1.5 py-2">
                   <span className="text-brand-red">▸</span>
                   <span>Study in Europe (Germany, France, Finland)</span>
                 </Link>
@@ -92,39 +92,44 @@ export default function PublicFooter() {
             <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-b border-white/10 pb-2">
               Quick Links
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-0.5 text-xs">
               <li>
-                <Link href="/services" className="hover:text-white transition">
+                <Link href="/services" className="block py-2 hover:text-white transition">
                   Our Consultancy Services
                 </Link>
               </li>
               <li>
-                <Link href="/case-studies" className="hover:text-white transition">
+                <Link href="/case-studies" className="block py-2 hover:text-white transition">
                   Visa Grant Success Stories
                 </Link>
               </li>
               <li>
-                <Link href="/insights" className="hover:text-white transition">
+                <Link href="/insights" className="block py-2 hover:text-white transition">
                   Latest Visa Policy & News
                 </Link>
               </li>
               <li>
-                <Link href="/resources" className="hover:text-white transition">
+                <Link href="/resources" className="block py-2 hover:text-white transition">
                   Checklists & Guides
                 </Link>
               </li>
               <li>
-                <Link href="/team" className="hover:text-white transition">
+                <Link href="/about" className="block py-2 hover:text-white transition">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/team" className="block py-2 hover:text-white transition">
                   Meet Our Counselors
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition">
+                <Link href="/contact" className="block py-2 hover:text-white transition">
                   Book Free Consultation
                 </Link>
               </li>
               <li>
-                <Link href="/upload" className="hover:text-brand-red text-slate-300 font-semibold transition flex items-center space-x-1">
+                <Link href="/upload" className="hover:text-brand-red text-slate-300 font-semibold transition flex items-center space-x-1 py-2">
                   <span className="text-brand-red">▸</span>
                   <span>Upload Documents Portal</span>
                 </Link>
@@ -161,7 +166,7 @@ export default function PublicFooter() {
                   href="https://www.facebook.com/globalguidelinesnepal"
                   target="_blank"
                   rel="noreferrer"
-                  className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-blue-600 text-white font-bold text-[11px] transition"
+                  className="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-blue-600 text-white font-bold text-[11px] transition"
                 >
                   Facebook
                 </a>
@@ -169,7 +174,7 @@ export default function PublicFooter() {
                   href="https://www.instagram.com/globalguidelines/"
                   target="_blank"
                   rel="noreferrer"
-                  className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:to-amber-500 text-white font-bold text-[11px] transition"
+                  className="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:to-amber-500 text-white font-bold text-[11px] transition"
                 >
                   Instagram
                 </a>
@@ -177,7 +182,7 @@ export default function PublicFooter() {
                   href="https://www.tiktok.com/@globalguidelinesnepal"
                   target="_blank"
                   rel="noreferrer"
-                  className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-slate-700 text-white font-bold text-[11px] transition"
+                  className="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-slate-700 text-white font-bold text-[11px] transition"
                 >
                   TikTok
                 </a>

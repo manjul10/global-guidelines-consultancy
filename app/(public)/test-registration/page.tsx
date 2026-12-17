@@ -1,7 +1,13 @@
 import TestBookingForm from "@/components/public/TestBookingForm";
 import { getCurrentStudent } from "@/lib/student/session";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = { title: "Test Registration" };
+export const metadata = pageMetadata({
+  title: "IELTS, PTE, TOEFL, SAT & GRE Registration",
+  description:
+    "Request your IELTS, PTE, TOEFL, SAT or GRE test booking through Global Guidelines in Putalisadak, Kathmandu.",
+  path: "/test-registration",
+});
 export const dynamic = "force-dynamic";
 
 export default async function Page() {

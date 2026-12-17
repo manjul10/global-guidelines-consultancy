@@ -4,8 +4,14 @@ import { CalendarCheck, ClipboardList, CreditCard, FileUp, LogOut, MessageSquare
 import { prisma } from "@/lib/db/prisma";
 import { getCurrentStudent } from "@/lib/student/session";
 import { logoutStudentAction } from "@/app/actions/student";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = { title: "My Account" };
+export const metadata = pageMetadata({
+  title: "My Account",
+  description: "Your Global Guidelines student account.",
+  path: "/student/account",
+  noIndex: true,
+});
 export const dynamic = "force-dynamic";
 
 const STATUS_LABEL: Record<string, { text: string; className: string }> = {

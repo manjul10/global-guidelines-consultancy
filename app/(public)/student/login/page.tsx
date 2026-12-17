@@ -1,8 +1,15 @@
 import { redirect } from "next/navigation";
 import StudentAuthForm from "@/components/student/StudentAuthForm";
 import { getCurrentStudent } from "@/lib/student/session";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = { title: "Student Login" };
+export const metadata = pageMetadata({
+  title: "Student Login",
+  description:
+    "Log in to your Global Guidelines student account.",
+  path: "/student/login",
+  noIndex: true,
+});
 export const dynamic = "force-dynamic";
 
 export default async function StudentLoginPage() {

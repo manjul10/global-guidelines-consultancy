@@ -1,5 +1,8 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import ReactDOM from "react-dom";
+import type { Metadata } from "next";
+import { DEFAULT_DESCRIPTION, pageMetadata } from "@/lib/seo/site";
 import { getFeaturedTestimonials } from "@/lib/modules/testimonials/service";
 import { getPublishedCaseStudies } from "@/lib/modules/case-studies/service";
 import QuickCourseFinder from "@/components/home/QuickCourseFinder";
@@ -31,6 +34,13 @@ import {
 
 // Homepage kept short and simple (Alfa Beta-style). Hidden sections are only switched off, not deleted:
 // flip any of these to true to show that section again.
+const homeMeta = pageMetadata({
+  title: "Global Guidelines | Education & Visa Consultancy in Kathmandu",
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+});
+export const metadata: Metadata = { ...homeMeta, title: { absolute: "Global Guidelines | Education & Visa Consultancy in Kathmandu" } };
+
 const HOME_SECTIONS = {
   courseFinder: false, // Course & University Matcher, planned for a later phase
   upcomingIntakes: false,
@@ -42,12 +52,15 @@ const HOME_SECTIONS = {
 };
 
 
-const HeroTakeoffExperience = dynamic(
-  () => import("@/components/3d/HeroTakeoffExperience"),
-  { ssr: false }
-);
+// Server-rendered so the hero headline arrives with the page; the 3D scene starts after hydration.
+const HeroTakeoffExperience = dynamic(() => import("@/components/3d/HeroTakeoffExperience"));
 
 export default async function HomePage() {
+  // Start downloading the plane model and livery with the page, not after the 3D code boots.
+  ReactDOM.preload("/models/airplane.glb", { as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
+  for (const part of ["fuselage", "wings", "tail"]) {
+    ReactDOM.preload(`/textures/airplane/nepal_airlines_${part}.png`, { as: "image", crossOrigin: "anonymous" });
+  }
   const [testimonials, caseStudies, intakeTracks, moments, articles, team] = await Promise.all([
     getFeaturedTestimonials(),
     getPublishedCaseStudies(),

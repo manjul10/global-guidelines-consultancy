@@ -49,7 +49,7 @@
 ### Public Pages:
 - `/` - Short homepage: 3D hero (autoplay takeoff), Services, Destinations, Testimonials, Why Choose Us, Counselors, 6-Stage Journey, FAQ, Talk to a counselor. Hidden sections are toggled with `HOME_SECTIONS` in `app/(public)/page.tsx`. MOEST badge appears in the footer only.
 - `/upload`, `/test-registration`, `/mock-test`, `/student/*`, `/coming-soon/[feature]` - Student document portal, test bookings, student accounts, and "coming soon" placeholders (careers, partner portal).
-- `/about` - Planned, not built yet (currently 404).
+- `/about` - About Us page (who we are, mission & vision, values, counselors). Menu: Services -> `/services`, About Us / Who We Are -> `/about`, Certified Counselors Team -> `/team`.
 - `/services` & `/services/[slug]` - Study destinations (UK, USA, Australia, Canada, Europe) and test preparation services.
 - `/case-studies` & `/case-studies/[slug]` - Visa grant stories and student admission milestones.
 - `/resources` - Downloadable visa document checklists, toolkits, and university guides.
@@ -85,3 +85,6 @@
 - Always use `revalidatePath` inside server actions when mutating data.
 - Never write uploads straight to disk: use `lib/storage/files.ts` so they go to Vercel Blob in production.
 - Do not run `vercel env pull` into `.env.local` (it would point local dev at the production database); pull to another file.
+- **SEO**: every new public page must export `metadata = pageMetadata({ title, description, path })` from `lib/seo/site.ts` (client pages: put it in a sibling `layout.tsx`) and be added to `app/sitemap.ts` if it should be indexed. Do not repeat the brand in the title; the template adds "| Global Guidelines".
+- **Hero performance**: keep `HeroTakeoffExperience` server-rendered (no `ssr: false`) and keep the warm-up before the takeoff clock starts (see GEMINI.md section 4).
+- Deploy and audit steps: `.claude/skills/global-guidelines-release/SKILL.md`.

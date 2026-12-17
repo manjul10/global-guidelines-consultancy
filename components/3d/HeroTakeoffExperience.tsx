@@ -348,6 +348,8 @@ export default function HeroTakeoffExperience() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.35;
+    renderer.domElement.style.opacity = "0";
+    renderer.domElement.style.transition = "opacity 450ms ease-out";
     container.appendChild(renderer.domElement);
 
     // 2. Airfield Lighting
@@ -555,24 +557,49 @@ export default function HeroTakeoffExperience() {
 
     // Load High-Poly Realistic Commercial Jetliner with Authentic Nepal Airlines Livery Textures
     const texLoader = new THREE.TextureLoader();
-    const fuselageTex = texLoader.load("/textures/airplane/nepal_airlines_fuselage.png");
+    let planeTexturesLoaded = 0;
+    let glbReady = false;
+    const onPlaneTexture = () => {
+      planeTexturesLoaded += 1;
+      warmUpAndStart();
+    };
+    const fuselageTex = texLoader.load("/textures/airplane/nepal_airlines_fuselage.png", onPlaneTexture);
     fuselageTex.flipY = false;
     fuselageTex.colorSpace = THREE.SRGBColorSpace;
 
-    const tailTex = texLoader.load("/textures/airplane/nepal_airlines_tail.png");
+    const tailTex = texLoader.load("/textures/airplane/nepal_airlines_tail.png", onPlaneTexture);
     tailTex.flipY = false;
     tailTex.colorSpace = THREE.SRGBColorSpace;
 
-    const wingsTex = texLoader.load("/textures/airplane/nepal_airlines_wings.png");
+    const wingsTex = texLoader.load("/textures/airplane/nepal_airlines_wings.png", onPlaneTexture);
     wingsTex.flipY = false;
     wingsTex.colorSpace = THREE.SRGBColorSpace;
 
     // Intro clock starts once the real airliner is in (or after a fallback), so the takeoff is never flown by the placeholder
     let introStart = Infinity;
+    let disposed = false;
     const startIntro = () => {
-      if (introStart === Infinity) introStart = performance.now();
+      if (disposed || introStart !== Infinity) return;
+      introStart = performance.now();
+      renderer.domElement.style.opacity = "1";
     };
     const introFallback = window.setTimeout(startIntro, 2500);
+    // Shader compilation and texture uploads happen here, while the canvas is still hidden,
+    // instead of in the first frames of the takeoff (which is what made the start stutter)
+    let warmingUp = false;
+    const warmUpAndStart = () => {
+      if (warmingUp || !glbReady || planeTexturesLoaded < 3) return;
+      warmingUp = true;
+      renderer
+        .compileAsync(scene, camera)
+        .catch(() => undefined)
+        .then(() => {
+          if (disposed) return;
+          [fuselageTex, tailTex, wingsTex].forEach((tex) => renderer.initTexture(tex));
+          renderer.render(scene, camera);
+          requestAnimationFrame(() => requestAnimationFrame(startIntro));
+        });
+    };
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.load(
@@ -627,7 +654,8 @@ export default function HeroTakeoffExperience() {
 
         airlinerHolder.clear();
         airlinerHolder.add(airplanePivot);
-        startIntro();
+        glbReady = true;
+        warmUpAndStart();
       },
       undefined,
       (err) => {
@@ -659,10 +687,15 @@ export default function HeroTakeoffExperience() {
     const earthGroup = new THREE.Group();
     earthGroup.position.set(0, -35, -30);
 
-    const textureLoader = new THREE.TextureLoader();
+    // 1x1 stand-ins keep each material's shader identical when the real images arrive (no recompile mid-flight)
+    const pixel = (r: number, g: number, b: number) => {
+      const tex = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1);
+      tex.needsUpdate = true;
+      return tex;
+    };
     const earthMaterial = new THREE.MeshStandardMaterial({
-      map: textureLoader.load("/textures/earth/earth-blue-marble.jpg"),
-      bumpMap: textureLoader.load("/textures/earth/earth-topology.png"),
+      map: pixel(16, 42, 82),
+      bumpMap: pixel(128, 128, 128),
       bumpScale: 0.08,
       roughness: 0.65,
       metalness: 0.15,
@@ -672,7 +705,7 @@ export default function HeroTakeoffExperience() {
 
     // Semi-transparent Atmospheric Clouds
     const cloudsMaterial = new THREE.MeshStandardMaterial({
-      map: textureLoader.load("/textures/earth/earth-clouds.png"),
+      map: pixel(0, 0, 0),
       transparent: true,
       opacity: 0.55,
       blending: THREE.AdditiveBlending,
@@ -682,6 +715,37 @@ export default function HeroTakeoffExperience() {
       cloudsMaterial
     );
     earthGroup.add(cloudsMesh);
+
+    const ua = navigator.userAgent;
+    const safariMatch = ua.match(/Version\/(\d+)/);
+    const oldSafari =
+      /^((?!chrome|android).)*safari/i.test(ua) && (!safariMatch || parseInt(safariMatch[1], 10) < 17);
+    const firefoxMatch = ua.match(/Firefox\/(\d+)/);
+    const oldFirefox = !!firefoxMatch && parseInt(firefoxMatch[1], 10) < 98;
+    const useBitmaps = typeof createImageBitmap !== "undefined" && !oldSafari && !oldFirefox;
+    const bitmapLoader = useBitmaps ? new THREE.ImageBitmapLoader() : null;
+    bitmapLoader?.setOptions({ imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" });
+    const imageLoader = new THREE.TextureLoader();
+    const loadEarthTexture = (url: string, apply: (tex: THREE.Texture) => void) => {
+      const done = (tex: THREE.Texture) => {
+        if (disposed) return;
+        apply(tex);
+        renderer.initTexture(tex); // upload now, not on the frame the globe comes into view
+      };
+      if (bitmapLoader) {
+        bitmapLoader.load(url, (bitmap) => {
+          const tex = new THREE.Texture(bitmap as unknown as HTMLImageElement);
+          tex.flipY = false;
+          tex.needsUpdate = true;
+          done(tex);
+        });
+      } else {
+        imageLoader.load(url, done);
+      }
+    };
+    loadEarthTexture("/textures/earth/earth-blue-marble.jpg", (tex) => (earthMaterial.map = tex));
+    loadEarthTexture("/textures/earth/earth-topology.png", (tex) => (earthMaterial.bumpMap = tex));
+    loadEarthTexture("/textures/earth/earth-clouds.png", (tex) => (cloudsMaterial.map = tex));
 
     // Atmospheric Rayleigh Glow
     const atmosphereGeo = new THREE.SphereGeometry(earthRadius + 0.35, 48, 48);
@@ -838,6 +902,7 @@ export default function HeroTakeoffExperience() {
     let animationFrameId: number;
     let lastTime = performance.now();
     let smoothedProgress = 0;
+    let introClock = 0;
     let lastReportedPhase = "runway";
     const RUNWAY_HOLD_MS = 0;
     // Per-stage timing with matched speeds at each boundary: the plane is already rolling when it appears, accelerates into a steady climb, then eases into orbit
@@ -859,12 +924,16 @@ export default function HeroTakeoffExperience() {
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
       const now = performance.now();
+      const lastFrame = lastTime;
       const delta = (now - lastTime) / 1000;
       lastTime = now;
       const time = now / 1000;
 
       // Takeoff plays once on load, then holds at p=1 where the orbit keeps moving with `time`
-      const elapsed = Math.max((now - introStart - RUNWAY_HOLD_MS) / 1000, 0);
+      if (now > introStart) {
+        introClock += Math.min(now - Math.max(lastFrame, introStart), 70) / 1000;
+      }
+      const elapsed = Math.max(introClock - RUNWAY_HOLD_MS / 1000, 0);
       smoothedProgress = reducedMotion ? 1 : introProgress(elapsed);
 
       let currentPhase: "runway" | "takeoff" | "orbit" = "runway";
@@ -949,6 +1018,7 @@ export default function HeroTakeoffExperience() {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(animationFrameId);
       window.clearTimeout(introFallback);
       window.removeEventListener("resize", handleResize);

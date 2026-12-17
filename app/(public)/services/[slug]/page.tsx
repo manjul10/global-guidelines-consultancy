@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getServiceBySlug, getAllServices } from "@/lib/modules/services/service";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/site";
 
 export async function generateStaticParams() {
   const services = await getAllServices();
@@ -11,10 +12,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const service = await getServiceBySlug(params.slug);
   if (!service) return { title: "Service Not Found" };
-  return {
-    title: `${service.title} | Global Guidelines Consultancy`,
+  return pageMetadata({
+    title: service.title,
     description: service.tagline,
-  };
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: { params: { slug: string } }) {

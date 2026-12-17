@@ -80,7 +80,10 @@
     - Nepal Red vertical stabilizer with the white sun & moon emblem.
     - Blue engine cowlings.
 - **Orbital Flight Dynamics & Globe**:
-  - Unified single-canvas takeoff that autoplays once on load like a video (no scroll control). The plane is already rolling when it appears (no runway hold); full intro is about 4.3 s, then the orbit keeps moving. Timing constants (`ROLL_S`, `CRUISE_SPEED`, `RUNWAY_HOLD_MS`) are near line 844. `prefers-reduced-motion` jumps straight to the orbit.
+  - Unified single-canvas takeoff that autoplays once on load like a video (no scroll control). The plane is already rolling when it appears (no runway hold); full intro is about 4.3 s, then the orbit keeps moving. Timing constants (`ROLL_S`, `CRUISE_SPEED`, `RUNWAY_HOLD_MS`) are near the animation loop. `prefers-reduced-motion` jumps straight to the orbit.
+  - **Loading (2026-12-17)**: the hero is server-rendered (no `ssr: false`), so the headline arrives with the page instead of after the 3D code. The homepage preloads `/models/airplane.glb` and the three Nepal Airlines textures with `ReactDOM.preload` in `app/(public)/page.tsx`.
+  - **Smooth start**: the canvas starts hidden; once the plane model and textures are in, `renderer.compileAsync` + `renderer.initTexture` run, then the canvas fades in (450 ms) and the takeoff starts. The takeoff clock adds at most 70 ms per frame, so a slow frame pauses the plane instead of making it jump. Fallback start after 2.5 s.
+  - **Globe textures** load at once with `ImageBitmapLoader` (decoded off the main thread; plain `TextureLoader` on old Safari/Firefox) and swap into 1x1 stand-in textures, so the shader never recompiles mid-flight.
     - **Stage 1 (0 -> 25%)**: Runway roll and acceleration.
     - **Stage 2 (25 -> 60%)**: Aerodynamic rotation, wheel lift-off, and climbing turn with golden contrail ribbons.
     - **Stage 3 (60 -> 100%)**: Seamless transition into satellite orbit around the NASA Blue Marble Earth.
@@ -126,9 +129,19 @@
 - `/services` & `/services/[slug]` - Program catalogs and test preparation curriculum.
 - `/case-studies` & `/case-studies/[slug]` - Real student visa success stories.
 - `/team` - Leadership and certified counselor profiles.
+- `/about` - About Us (built 2026-12-17): intro, Who We Are + quick facts, Mission & Vision, four values, then the homepage's Why Choose Us, Meet Your Counselors and Talk to a Counselor sections. Mission/vision wording is a draft awaiting client approval; no founding year or director message yet (client to supply). MOEST number deliberately not shown here (footer only).
 - `/login` - Staff login (clean white authentication card over Royal Navy gradient backdrop).
 - `/dashboard/*` - Responsive CMS studio. Working: articles, services, case studies, testimonials, team, resources, inquiries. Shown as "Coming soon" (`lib/admin/comingSoon.ts`, Sidebar "Soon" badges): media library, intakes, celebrations.
-- **Missing pages (404)**: `/about`, Privacy Policy and Terms of Service (linked from the footer).
+- **Navigation (2026-12-17)**: "Services" opens `/services` (was a dead button); "About Us" and "Who We Are & Mission" open `/about`; "Certified Counselors Team" opens `/team`. The Services dropdown's first two items open `/services/abroad-study-university-admissions` and `/services/visa-documentation-interview-prep` (they break if those slugs are renamed in the CMS). Footer "Study in ..." links go to `/study-abroad?country=...` (the page ignores `?country` for now).
+- **Missing pages (404)**: Privacy Policy and Terms of Service (linked from the footer).
+
+### SEO & Mobile (2026-12-17)
+- `lib/seo/site.ts`: `SITE_URL` (env `NEXT_PUBLIC_SITE_URL`, default `https://global-guidelines.vercel.app`), `pageMetadata({ title, description, path, noIndex })` for every page (title, description, canonical, Open Graph, Twitter card, share image), and `ORGANIZATION_SCHEMA` (EducationalOrganization + LocalBusiness JSON-LD, rendered in `app/(public)/layout.tsx`).
+- Title template is `%s | Global Guidelines`; the homepage uses an absolute title. Keep titles under about 60 characters and descriptions under 160.
+- `app/sitemap.ts` (static pages + services, published articles and case studies, refreshed hourly), `app/robots.ts` (blocks `/dashboard`, `/api/`, `/login`, `/student/account`), `app/opengraph-image.tsx` (branded 1200x630 share picture).
+- Articles get `Article` JSON-LD and use their cover image as the share picture. Student login/signup/account and coming-soon pages are `noindex`.
+- `/study-abroad` and `/upload` are client pages, so their metadata lives in a sibling `layout.tsx`.
+- Mobile: form fields are forced to 16px under 768px (stops iPhone zoom on tap, `app/globals.css`); footer links have 32px tap height. Audit (360/390/768px, all public pages): no horizontal overflow, no page errors.
 
 ---
 
@@ -158,14 +171,18 @@
 
 ---
 
-## 8. Decisions & Open Items (updated 2026-12-17)
+## 8. Decisions & Open Items (updated 2026-12-17, evening)
 - **Decided: document storage** = Vercel Blob. Public store for site media, private store for student documents with staff-only access (section 2). Resolved the earlier "cloud vs local/database" agenda item.
 - **Decided: database** = Neon Postgres in production, Docker Postgres locally.
 - **Open items**:
   - Direct browser-to-Blob uploads so students can send files larger than 4 MB in one go.
   - Team member photos in the CMS include placeholder images (e.g. a brain illustration and a manga drawing); replace with real photos in Dashboard -> Team Members.
   - Only 2 articles are published.
-  - Build `/about`, Privacy Policy and Terms pages (currently 404).
+  - Build Privacy Policy and Terms pages (currently 404).
+  - SEO next steps (need the client): verify the site in Google Search Console and submit `/sitemap.xml`; create/claim the Google Business Profile for the Putalisadak office; consider a custom domain (then set `NEXT_PUBLIC_SITE_URL`).
+  - `public/social/` holds scraped Facebook/Instagram data and screenshots that are publicly served; remove if not needed.
+  - Team member "Manoj Jha" still says "Branch Director - Birgunj" although the Birgunj branch was removed.
+  - Remaining small tap targets: inline arrow links such as "View USA Universities" and the footer bottom-bar links.
   - No login rate limiting on staff or student login.
   - `NEXTAUTH_SECRET` is set for Production only; Preview deployments have no secret, so student login fails there.
   - Admin features deferred to "coming soon": media library, intakes, celebrations, partner portal, careers, course & university matcher.

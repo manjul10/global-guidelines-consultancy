@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: {
     default: "Global Guidelines | Consultancy and Visa Services",
-    template: "%s | Global Guidelines Consultancy",
+    template: "%s | Global Guidelines",
   },
-  description:
-    "Expert education consultancy and visa services for USA, UK, Canada, Australia, and Europe. University admissions, visa documentation, embassy interview preparation, and test prep.",
+  description: DEFAULT_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/logo.png",
   },

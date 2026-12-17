@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCaseStudyBySlug, getAllCaseStudies } from "@/lib/modules/case-studies/service";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/site";
 
 export async function generateStaticParams() {
   const studies = await getAllCaseStudies();
@@ -11,10 +12,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const study = await getCaseStudyBySlug(params.slug);
   if (!study) return { title: "Case Study Not Found" };
-  return {
-    title: `${study.title} | Global Guidelines Visa Success Stories`,
-    description: study.challenge.substring(0, 150),
-  };
+  return pageMetadata({
+    title: study.title,
+    description: study.challenge.length > 155 ? `${study.challenge.slice(0, 152).trimEnd()}...` : study.challenge,
+    path: `/case-studies/${study.slug}`,
+  });
 }
 
 export default async function CaseStudyDetailPage({ params }: { params: { slug: string } }) {

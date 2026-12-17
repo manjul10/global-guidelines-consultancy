@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { getAllResources } from "@/lib/modules/resources/service";
 import { FileDown, Download, ShieldCheck, ArrowRight } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = {
-  title: "Free Resources & Visa Checklists",
+export const metadata = pageMetadata({
+  title: "Free Study Abroad Resources & Visa Checklists",
   description:
-    "Download free university admission guides, visa document checklists, and test prep materials prepared by Global Guidelines experts.",
-};
+    "Free university admission guides, student visa document checklists and test prep material prepared by Global Guidelines counselors.",
+  path: "/resources",
+});
 
 export default async function ResourcesPage() {
   const resources = await getAllResources();

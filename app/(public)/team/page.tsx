@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { getAllTeamMembers } from "@/lib/modules/team/service";
 import { ArrowRight, Award, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata = {
-  title: "Meet Our Team | Global Guidelines Consultancy",
+export const metadata = pageMetadata({
+  title: "Our Counselors & Team",
   description:
-    "Meet the experienced education advisors, visa documentation specialists, and test prep mentors at Global Guidelines.",
-};
+    "Meet the education counselors, visa documentation specialists and IELTS/PTE trainers at Global Guidelines in Putalisadak, Kathmandu.",
+  path: "/team",
+});
 
 export default async function TeamPage() {
   const team = await getAllTeamMembers();

@@ -16,6 +16,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Phones: form fields at 16px so iPhone Safari does not zoom the page when a field is tapped */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
