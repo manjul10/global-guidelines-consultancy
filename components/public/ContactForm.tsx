@@ -107,6 +107,7 @@ export default function ContactForm() {
             <option value="USA">Study in USA (F-1 Visa)</option>
             <option value="Australia">Study in Australia (Subclass 500)</option>
             <option value="UK">Study in United Kingdom</option>
+            <option value="New Zealand">Study in New Zealand</option>
             <option value="Canada">Study in Canada</option>
             <option value="Europe">Study in Europe</option>
             <option value="IELTS/PTE">Test Preparation (IELTS / PTE)</option>

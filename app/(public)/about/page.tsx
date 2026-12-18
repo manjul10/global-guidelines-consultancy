@@ -25,7 +25,7 @@ export const metadata = pageMetadata({
 
 const QUICK_FACTS = [
   { icon: MapPin, label: "Head office", value: "Brihaspati Sadan (3rd Floor), Putalisadak / Bagbazar, Kathmandu" },
-  { icon: Globe2, label: "Destinations", value: "USA, United Kingdom, Australia, Canada and Europe" },
+  { icon: Globe2, label: "Destinations", value: "USA, United Kingdom, Australia, New Zealand, Canada and Europe" },
   { icon: GraduationCap, label: "Services", value: "Counselling, admissions, visa documentation and IELTS, PTE, TOEFL, SAT & GRE preparation" },
   { icon: Phone, label: "Call us", value: "01-4525327 · +977-970-2709933" },
 ];

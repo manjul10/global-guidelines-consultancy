@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo/site";
+import { UNIVERSITY_COUNTRIES } from "@/lib/data/universities";
 import { getAllServices } from "@/lib/modules/services/service";
 import { getPublishedArticles } from "@/lib/modules/articles/service";
 import { getPublishedCaseStudies } from "@/lib/modules/case-studies/service";
@@ -11,6 +12,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: "daily" |
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   { path: "/study-abroad", priority: 0.9, changeFrequency: "monthly" },
+  ...UNIVERSITY_COUNTRIES.map((c) => ({ path: `/universities/${c.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
   { path: "/insights", priority: 0.8, changeFrequency: "weekly" },

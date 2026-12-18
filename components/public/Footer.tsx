@@ -73,6 +73,12 @@ export default function PublicFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/study-abroad?country=NZ" className="hover:text-white transition flex items-center space-x-1.5 py-2">
+                  <span className="text-brand-red">▸</span>
+                  <span>Study in New Zealand (Student Visa)</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/study-abroad?country=Canada" className="hover:text-white transition flex items-center space-x-1.5 py-2">
                   <span className="text-brand-red">▸</span>
                   <span>Study in Canada (Study Permit & SDS)</span>

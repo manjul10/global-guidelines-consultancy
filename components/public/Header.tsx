@@ -33,17 +33,17 @@ export default function PublicHeader() {
       {/* 1. TOP ANNOUNCEMENT & UTILITY STRIP (ALFA BETA STYLE) */}
       <div className="bg-[#f8f9fa] text-slate-600 text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-slate-200/60">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-          {/* Left: Announcement Ticker */}
+          {/* Left: Book Free Counseling (blinking call to action) */}
           <Link
-            href="/study-abroad?country=USA"
-            className="flex items-center space-x-1.5 text-slate-800 hover:text-brand-navy font-medium transition group"
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-600 text-white font-bold px-3.5 py-1.5 shadow-sm shadow-brand-red/30 transition group"
           >
-            <span className="font-semibold text-slate-900">
-              Learn Today, Lead Globally: Start Your Journey in the USA & Beyond
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-75 animate-ping motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
             </span>
-            <span className="inline-block w-4 h-4 rounded-full bg-brand-navy text-white text-[10px] flex items-center justify-center font-bold group-hover:bg-brand-red transition">
-              ➔
-            </span>
+            <span className="animate-blink motion-reduce:animate-none">Book Free Counseling</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
 
           {/* Right: Quick Utility Links */}
@@ -215,6 +215,7 @@ export default function PublicHeader() {
                       { name: "United States (USA)", flag: "🇺🇸", code: "F-1 STEM & Scholarships", country: "USA" },
                       { name: "United Kingdom (UK)", flag: "🇬🇧", code: "1-Yr Masters & 2-Yr PSW", country: "UK" },
                       { name: "Australia", flag: "🇦🇺", code: "Subclass 500 & GS Guidance", country: "Australia" },
+                      { name: "New Zealand", flag: "🇳🇿", code: "Post-Study Work & Feb/July Intakes", country: "NZ" },
                       { name: "Canada", flag: "🇨🇦", code: "PAL Verified & SDS Colleges", country: "Canada" },
                       { name: "Europe / Schengen", flag: "🇪🇺", code: "Germany, France & Finland", country: "Europe" },
                     ].map((d) => (

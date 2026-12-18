@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   UploadCloud,
   CheckCircle2,
-  Globe2,
   MapPin,
 } from "lucide-react";
 
@@ -66,6 +65,19 @@ const DESTINATIONS: DestinationInfo[] = [
     visaType: "Subclass 500 • Genuine Student (GS)",
     successRate: "98.4%",
     perks: ["Level-1 University Priority", "Fortnightly Part-time Work", "Post-Study Regional PR"],
+  },
+  {
+    id: "new-zealand",
+    name: "New Zealand",
+    code: "AKL / WLG",
+    flag: "🇳🇿",
+    city: "Auckland / Wellington / Christchurch",
+    lat: -36.8485,
+    lng: 174.7633,
+    intake: "Feb & July Intakes",
+    visaType: "Fee Paying Student Visa • Post-Study Work Visa",
+    successRate: "",
+    perks: ["Post-Study Work Visa Guidance", "Part-time Work While Studying", "Universities & Polytechnics"],
   },
   {
     id: "canada",
@@ -778,6 +790,9 @@ export default function HeroTakeoffExperience() {
     // -------------------------------------------------------------
     // Orbit sits AHEAD of the climb-out (plane exits at z=-70), so plane and camera keep flying forward into orbit
     const ORBIT_Z = -100;
+    // Fraction of the hero height the globe is moved up on portrait screens once in orbit
+    const PORTRAIT_GLOBE_LIFT = 0.2;
+    let appliedFrameShift = 0;
     const HIDDEN_EARTH = new THREE.Vector3(0, -40, -165);
 
     function getOrbitPoint(angle: number, targetEarthY: number): THREE.Vector3 {
@@ -982,6 +997,20 @@ export default function HeroTakeoffExperience() {
       camera.position.copy(state.camPos);
       camera.lookAt(state.lookTarget);
 
+      // Portrait screens (phones): the orbit-phase buttons cover the lower half, so frame the
+      // globe higher. Shifts only the picture, eased in as the plane reaches orbit.
+      const portrait = container.clientHeight > container.clientWidth;
+      const frameShift = portrait
+        ? PORTRAIT_GLOBE_LIFT * THREE.MathUtils.smoothstep(smoothedProgress, 0.6, 1.0)
+        : 0;
+      if (Math.abs(frameShift - appliedFrameShift) > 0.0005) {
+        appliedFrameShift = frameShift;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (frameShift > 0) camera.setViewOffset(w, h, 0, frameShift * h, w, h);
+        else camera.clearViewOffset();
+      }
+
       // Earth
       earthGroup.position.copy(state.earthPos);
       earthGroup.scale.set(state.earthScale, state.earthScale, state.earthScale);
@@ -1012,6 +1041,7 @@ export default function HeroTakeoffExperience() {
     const handleResize = () => {
       if (!container) return;
       camera.aspect = container.clientWidth / container.clientHeight;
+      appliedFrameShift = -1; // re-apply the portrait framing at the new size
       camera.updateProjectionMatrix();
       renderer.setSize(container.clientWidth, container.clientHeight);
     };
@@ -1031,7 +1061,7 @@ export default function HeroTakeoffExperience() {
 
   return (
     <div ref={containerRef} className="relative w-full bg-slate-950 text-white">
-      <div className="relative h-screen w-full overflow-hidden flex items-center justify-center">
+      <div className="relative h-screen min-h-[840px] md:min-h-0 w-full overflow-hidden flex items-center justify-center">
         {/* Three.js Canvas Container */}
         <div ref={canvasContainerRef} className="absolute inset-0 w-full h-full z-0" />
 
@@ -1078,10 +1108,6 @@ export default function HeroTakeoffExperience() {
           {/* Top Flight Radar Bar */}
           <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div className="space-y-0.5">
-              <div className="inline-flex items-center space-x-2 text-xs font-semibold text-amber-300 tracking-wide">
-                <Globe2 className="w-4 h-4 text-brand-red animate-spin" style={{ animationDuration: "12s" }} />
-                <span>IN ORBIT: KATHMANDU (KTM) ➔ {activeDest.code}</span>
-              </div>
               <h2 className="text-lg sm:text-2xl font-black text-white">
                 Global Education & Visa Pathways
               </h2>
@@ -1095,35 +1121,42 @@ export default function HeroTakeoffExperience() {
               <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">
                 Select Destination Country:
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-w-xl">
                 {DESTINATIONS.map((d, index) => {
                   const isActive = index === activeDestIndex;
                   return (
                     <button
                       key={d.id}
                       onClick={() => setActiveDestIndex(index)}
-                      className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center space-x-2 border backdrop-blur-md ${
+                      className={`px-3 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap border backdrop-blur-md ${
                         isActive
-                          ? "bg-brand-red text-white border-brand-red shadow-lg shadow-brand-red/40 scale-105"
-                          : "bg-white/10 text-slate-300 border-white/15 hover:bg-white/20"
+                          ? "bg-brand-red text-white border-brand-red shadow-lg shadow-brand-red/40"
+                          : "bg-slate-950/60 text-slate-100 border-white/15 hover:bg-slate-800/80"
                       }`}
                     >
                       <span className="text-base">{d.flag}</span>
                       <span>{d.name}</span>
-                      <span className="text-[10px] opacity-80 font-bold">({d.code})</span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Main Headline */}
-              <div className="pt-2">
-                <h3 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                  Official Admissions & Airtight Visa Filing
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-xl mt-1 leading-relaxed">
-                  Verified documentation, direct university tie-ups, and embassy interview coaching with 98.4% success.
-                </p>
+              {/* Main Calls to Action: Book Counseling (left), Explore Universities (right) */}
+              <div className="pt-2 grid grid-cols-2 gap-3 max-w-xl">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-brand-red hover:bg-brand-red-600 text-white font-black py-3 sm:py-3.5 px-2 sm:px-5 rounded-xl text-xs sm:text-sm shadow-lg shadow-brand-red/40 transition"
+                >
+                  <span className="whitespace-nowrap">Book <span className="hidden sm:inline">Free </span>Counseling</span>
+                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                </Link>
+                <Link
+                  href={`/universities/${activeDest.id}`}
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-slate-950/60 hover:bg-slate-800/80 border border-white/25 backdrop-blur-md text-white font-black py-3 sm:py-3.5 px-2 sm:px-5 rounded-xl text-xs sm:text-sm transition"
+                >
+                  <span className="whitespace-nowrap">Explore Universities</span>
+                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                </Link>
               </div>
             </div>
 
@@ -1139,13 +1172,6 @@ export default function HeroTakeoffExperience() {
                       <span>{activeDest.city}</span>
                     </div>
                   </div>
-                </div>
-
-                <div className="text-right">
-                  <span className="text-[10px] font-bold text-emerald-300 uppercase tracking-wider block">Visa Clearance</span>
-                  <span className="text-base font-black text-emerald-400">
-                    {activeDest.successRate}
-                  </span>
                 </div>
               </div>
 

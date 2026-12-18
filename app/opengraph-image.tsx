@@ -31,7 +31,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 1.05 }}>From Nepal to</div>
           <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 1.05, color: "#ef4444" }}>World Universities</div>
           <div style={{ fontSize: 30, color: "#cbd5e1", marginTop: 24 }}>
-            Admissions · Student visas · IELTS &amp; PTE prep · USA, UK, Australia, Canada, Europe
+            Admissions · Student visas · IELTS &amp; PTE prep · USA, UK, Australia, NZ, Canada, Europe
           </div>
         </div>
         <div style={{ fontSize: 26, color: "#94a3b8" }}>Putalisadak, Kathmandu · 01-4525327</div>

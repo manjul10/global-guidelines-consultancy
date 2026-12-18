@@ -35,6 +35,15 @@ const config: Config = {
           gold: "#F59E0B",
         },
       },
+      keyframes: {
+        blink: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.45" },
+        },
+      },
+      animation: {
+        blink: "blink 1.2s ease-in-out infinite",
+      },
     },
   },
   plugins: [],

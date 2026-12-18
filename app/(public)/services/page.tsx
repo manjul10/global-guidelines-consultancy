@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo/site";
 export const metadata = pageMetadata({
   title: "Study Abroad & Visa Services",
   description:
-    "University admissions, scholarships, student visa documentation and IELTS/PTE preparation for the USA, UK, Australia, Canada and Europe.",
+    "University admissions, scholarships, student visa documentation and IELTS/PTE preparation for the USA, UK, Australia, New Zealand, Canada and Europe.",
   path: "/services",
 });
 

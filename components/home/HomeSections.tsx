@@ -65,7 +65,7 @@ export function UpcomingIntakes({ tracks }: { tracks: IntakeTrack[] }) {
 }
 
 const SERVICES = [
-  { icon: Globe2, title: "Study Abroad", desc: "University selection, admissions and visa filing for USA, UK, Australia, Canada and Europe.", href: "/study-abroad" },
+  { icon: Globe2, title: "Study Abroad", desc: "University selection, admissions and visa filing for USA, UK, Australia, New Zealand, Canada and Europe.", href: "/study-abroad" },
   { icon: BookOpen, title: "Test Preparation", desc: "IELTS and PTE classes with expert trainers at our Putalisadak office.", href: "/services/test-preparation-ielts-pte" },
   { icon: ClipboardList, title: "Test Registration", desc: "We book your official IELTS, PTE, TOEFL, SAT or GRE test seat.", href: "/test-registration" },
   { icon: CalendarCheck, title: "Mock Test", desc: "Timed, exam-style mock tests with score feedback before the real exam.", href: "/mock-test" },
@@ -225,7 +225,7 @@ export function LatestInsights({ articles }: { articles: Article[] }) {
 
 const FAQS = [
   { q: "Is the first counselling session free?", a: "Yes. Your first counselling session is free. We review your academic profile, budget and goals, and suggest the destinations and courses that fit you." },
-  { q: "Which countries do you help students apply to?", a: "We guide students to the USA, United Kingdom, Australia, Canada and Europe, including admissions, scholarships and student visa filing." },
+  { q: "Which countries do you help students apply to?", a: "We guide students to the USA, United Kingdom, Australia, New Zealand, Canada and Europe, including admissions, scholarships and student visa filing." },
   { q: "Do I need IELTS or PTE to study abroad?", a: "Most universities ask for an English test score such as IELTS, PTE or TOEFL. The score you need depends on the university and course. Our counselors tell you the exact requirement for your choices." },
   { q: "Can you register me for IELTS, PTE or TOEFL?", a: "Yes. Request your test seat on our Test Registration page and our team will call you to confirm the date and fee." },
   { q: "When should I start my application?", a: "Ideally 8 to 12 months before your intake. That leaves time for test preparation, applications, scholarships and the visa process without rushing." },

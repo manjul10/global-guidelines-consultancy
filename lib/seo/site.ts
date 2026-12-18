@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://global-guidelines.vercel.app").replace(/\/$/, "");
 export const SITE_NAME = "Global Guidelines Consultancy";
 export const DEFAULT_DESCRIPTION =
-  "Education consultancy in Putalisadak, Kathmandu for study in the USA, UK, Australia, Canada and Europe: admissions, student visas and IELTS/PTE prep.";
+  "Education consultancy in Putalisadak, Kathmandu for study in the USA, UK, Australia, New Zealand, Canada and Europe: admissions, visas and IELTS/PTE prep.";
 
 // Branded 1200x630 picture made by app/opengraph-image.tsx
 export const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Global Guidelines Consultancy" };
