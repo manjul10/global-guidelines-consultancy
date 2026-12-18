@@ -50,7 +50,8 @@
 - `/` - Short homepage: 3D hero (autoplay takeoff), Services, Destinations, Testimonials, Why Choose Us, Counselors, 6-Stage Journey, FAQ, Talk to a counselor. Hidden sections are toggled with `HOME_SECTIONS` in `app/(public)/page.tsx`. MOEST badge appears in the footer only.
 - `/upload`, `/test-registration`, `/mock-test`, `/student/*`, `/coming-soon/[feature]` - Student document portal, test bookings, student accounts, and "coming soon" placeholders (careers, partner portal).
 - `/about` - About Us page (who we are, mission & vision, values, counselors). Menu: Services -> `/services`, About Us / Who We Are -> `/about`, Certified Counselors Team -> `/team`.
-- `/services` & `/services/[slug]` - Study destinations (UK, USA, Australia, Canada, Europe) and test preparation services.
+- `/universities/[country]` - University list per destination (usa, uk, australia, new-zealand, canada, europe). All lists live in `lib/data/universities.ts`; the names there are placeholders until the client sends the real partner list.
+- `/services` & `/services/[slug]` - Study destinations (UK, USA, Australia, New Zealand, Canada, Europe) and test preparation services.
 - `/case-studies` & `/case-studies/[slug]` - Visa grant stories and student admission milestones.
 - `/resources` - Downloadable visa document checklists, toolkits, and university guides.
 - `/insights` & `/insights/[slug]` - Dynamic visa updates, embassy policy changes, and educational blogs.
