@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="py-16 bg-slate-50 min-h-screen">
+    <div className="py-10 md:py-12 lg:py-16 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">

@@ -39,7 +39,7 @@ export default async function StudentAccountPage() {
   });
 
   return (
-    <div className="py-12 bg-slate-50 min-h-screen">
+    <div className="py-8 sm:py-12 bg-slate-50">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">

@@ -26,7 +26,7 @@ export default function UniversitiesPage({ params }: { params: { country: string
   if (!country) notFound();
 
   return (
-    <div className="bg-slate-50 pb-20 space-y-12 sm:space-y-16">
+    <div className="bg-slate-50 pb-12 lg:pb-20 space-y-8 md:space-y-10 lg:space-y-16">
       {/* Intro */}
       <section className="bg-[#0F2C59] text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center space-y-4">

@@ -14,8 +14,8 @@ export default async function TeamPage() {
   const team = await getAllTeamMembers();
 
   return (
-    <div className="py-16 bg-slate-50 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="py-10 md:py-12 lg:py-16 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 md:space-y-12 lg:space-y-16">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="text-brand-red font-bold text-xs uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full">
             Our Leadership & Advisors

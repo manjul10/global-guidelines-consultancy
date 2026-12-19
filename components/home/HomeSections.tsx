@@ -75,14 +75,14 @@ export function OurServices() {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeading title="Everything You Need, Under One Roof" subtitle="From your first English test to your visa stamp, one team guides every step." />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {SERVICES.map(({ icon: Icon, title, desc, href }) => (
           <Link
             key={title}
             href={href}
-            className="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-brand-red/40 transition flex flex-col"
+            className="group bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-brand-red/40 transition flex flex-col"
           >
-            <div className="w-11 h-11 rounded-xl bg-red-50 text-brand-red flex items-center justify-center mb-4">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-red-50 text-brand-red flex items-center justify-center mb-3 sm:mb-4">
               <Icon className="w-5 h-5" />
             </div>
             <h3 className="text-sm font-black text-[#0F2C59] mb-1.5">{title}</h3>
@@ -255,8 +255,8 @@ export function HomeFAQ() {
 export function TalkToCounselor() {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
+      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-2 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
           <h2 className="text-xl sm:text-2xl font-black text-[#0F2C59]">Still have questions? Talk to a counselor today.</h2>
           <p className="text-xs sm:text-sm text-slate-600">Call, message us on WhatsApp, or book a free session at our Putalisadak office.</p>
         </div>

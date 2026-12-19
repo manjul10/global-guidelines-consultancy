@@ -41,10 +41,10 @@ export default async function AboutPage() {
   const team = await getAllTeamMembers().catch(() => []);
 
   return (
-    <div className="bg-slate-50 pb-20 space-y-16 sm:space-y-20">
+    <div className="bg-slate-50 pb-12 lg:pb-20 space-y-10 md:space-y-12 lg:space-y-20">
       {/* Intro */}
       <section className="bg-[#0F2C59] text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center space-y-5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 lg:py-20 text-center space-y-5">
           <span className="inline-block text-brand-red font-bold text-xs uppercase tracking-widest bg-white px-3 py-1 rounded-full">
             About Us
           </span>

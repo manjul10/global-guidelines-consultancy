@@ -53,7 +53,7 @@ export default async function InsightDetailPage({ params }: { params: { slug: st
   };
 
   return (
-    <div className="py-16 bg-slate-50 min-h-screen">
+    <div className="py-10 md:py-12 lg:py-16 bg-slate-50">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(articleSchema)} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <Link

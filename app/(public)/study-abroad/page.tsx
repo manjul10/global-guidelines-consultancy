@@ -369,7 +369,7 @@ export default function StudyAbroadPage() {
   const totalNPR = Math.round(totalProofOfFunds * livingCostEstimate.nprRate);
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 pb-24">
+    <div className="bg-white text-slate-900 pb-12 lg:pb-24">
       {/* ============================================================== */}
       {/* 1. BREADCRUMBS (ALFA BETA STYLE)                               */}
       {/* ============================================================== */}
@@ -405,7 +405,7 @@ export default function StudyAbroadPage() {
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           {/* Left Column: Bold Typography & Tagline */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
             <h1 className="text-4xl sm:text-6xl font-black text-slate-950 tracking-tight leading-none">
               Study Abroad
             </h1>
@@ -415,10 +415,10 @@ export default function StudyAbroadPage() {
             </p>
 
             {/* Quick CTAs */}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 grid grid-cols-2 gap-3 max-w-md mx-auto lg:mx-0 lg:max-w-none lg:flex lg:flex-wrap lg:items-center">
               <button
                 onClick={() => setActiveTab("programs")}
-                className="bg-brand-navy hover:bg-brand-navy-900 text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm shadow-md transition transform hover:-translate-y-0.5 flex items-center space-x-2"
+                className="bg-brand-navy hover:bg-brand-navy-900 text-white font-bold px-2 sm:px-6 py-3 rounded-xl text-xs sm:text-sm shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5 sm:gap-2"
               >
                 <span>Find Universities</span>
                 <ArrowRight className="w-4 h-4" />
@@ -426,7 +426,7 @@ export default function StudyAbroadPage() {
 
               <Link
                 href="/contact"
-                className="bg-brand-red hover:bg-brand-red-600 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center space-x-2"
+                className="bg-brand-red hover:bg-brand-red-600 text-white font-bold px-2 sm:px-5 py-3 rounded-xl text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5 sm:gap-2"
               >
                 <span>Book Free Counseling</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1225,7 +1225,7 @@ export default function StudyAbroadPage() {
       {/* ============================================================== */}
       {/* 4. BOTTOM ACTION CTA                                           */}
       {/* ============================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 lg:mt-16">
         <div className="bg-gradient-to-r from-brand-navy-950 via-[#0F2C59] to-brand-navy-900 rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl border border-white/10">
           <div className="space-y-3 text-center md:text-left">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-300">

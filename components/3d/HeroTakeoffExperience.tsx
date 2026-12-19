@@ -999,7 +999,8 @@ export default function HeroTakeoffExperience() {
 
       // Portrait screens (phones): the orbit-phase buttons cover the lower half, so frame the
       // globe higher. Shifts only the picture, eased in as the plane reaches orbit.
-      const portrait = container.clientHeight > container.clientWidth;
+      // Below lg the buttons stack under a short globe gap, so lift the globe there too.
+      const portrait = container.clientHeight > container.clientWidth || container.clientWidth < 1024;
       const frameShift = portrait
         ? PORTRAIT_GLOBE_LIFT * THREE.MathUtils.smoothstep(smoothedProgress, 0.6, 1.0)
         : 0;
@@ -1046,12 +1047,16 @@ export default function HeroTakeoffExperience() {
       renderer.setSize(container.clientWidth, container.clientHeight);
     };
     window.addEventListener("resize", handleResize);
+    // Below lg the hero's height follows its content, so track the box, not just the window.
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
 
     return () => {
       disposed = true;
       cancelAnimationFrame(animationFrameId);
       window.clearTimeout(introFallback);
       window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
@@ -1061,7 +1066,7 @@ export default function HeroTakeoffExperience() {
 
   return (
     <div ref={containerRef} className="relative w-full bg-slate-950 text-white">
-      <div className="relative h-screen min-h-[840px] md:min-h-0 w-full overflow-hidden flex items-center justify-center">
+      <div className="relative lg:h-screen w-full overflow-hidden flex items-center justify-center">
         {/* Three.js Canvas Container */}
         <div ref={canvasContainerRef} className="absolute inset-0 w-full h-full z-0" />
 
@@ -1099,7 +1104,7 @@ export default function HeroTakeoffExperience() {
         {/* SCREEN 2: ORBITAL EARTH & HERO DESTINATIONS (Visible ONLY in "orbit" phase)*/}
         {/* ========================================================================= */}
         <div
-          className={`absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-8 lg:p-12 transition-all duration-700 ${
+          className={`relative w-full lg:absolute lg:inset-0 z-20 flex flex-col justify-start lg:justify-between p-4 sm:p-8 lg:p-12 transition-all duration-700 ${
             activePhase === "orbit"
               ? "opacity-100 translate-y-0 pointer-events-auto"
               : "opacity-0 translate-y-12 pointer-events-none"
@@ -1115,7 +1120,7 @@ export default function HeroTakeoffExperience() {
           </div>
 
           {/* Bottom Destination HUD Card + Destination Selector Tabs */}
-          <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-4">
+          <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-4 mt-4 sm:mt-6 lg:mt-0">
             {/* Left: Destination Pills */}
             <div className="lg:col-span-7 space-y-3">
               <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">
@@ -1189,7 +1194,7 @@ export default function HeroTakeoffExperience() {
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center space-x-1.5 bg-brand-navy hover:bg-brand-navy-900 border border-white/20 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition"
+                  className="inline-flex items-center justify-center space-x-1.5 bg-brand-navy hover:bg-brand-navy-900 border border-white/20 text-white font-bold py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs whitespace-nowrap transition"
                 >
                   <span>Book Counseling</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1197,7 +1202,7 @@ export default function HeroTakeoffExperience() {
 
                 <Link
                   href={`/study-abroad?country=${activeDest.id.toUpperCase()}`}
-                  className="inline-flex items-center justify-center space-x-1.5 bg-brand-red hover:bg-brand-red-600 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow-md transition"
+                  className="inline-flex items-center justify-center space-x-1.5 bg-brand-red hover:bg-brand-red-600 text-white font-bold py-2.5 px-2 sm:px-3 rounded-xl text-[11px] sm:text-xs whitespace-nowrap shadow-md transition"
                 >
                   <span>Explore Programs</span>
                   <ArrowRight className="w-3.5 h-3.5" />

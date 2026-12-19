@@ -151,7 +151,7 @@ export default function StudentDocumentUploadPage() {
     const waUrl = `https://wa.me/9779702709933?text=${waText}`;
 
     return (
-      <div className="min-h-[80vh] bg-slate-50 py-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <div className="min-h-[60vh] bg-slate-50 py-10 sm:py-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
         <div className="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-slate-100 p-8 sm:p-10 text-center space-y-6">
           <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto ring-8 ring-emerald-50">
             <CheckCircle2 className="w-9 h-9" />
@@ -221,7 +221,7 @@ export default function StudentDocumentUploadPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-8">
         {/* Header Banner */}
         <div className="text-center space-y-4">

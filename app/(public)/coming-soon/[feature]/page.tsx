@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Briefcase, Handshake, MessageSquare, Phone } from "lucide-react";
+import { Briefcase, FileText, Handshake, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 
 const FEATURES = {
   "partner-portal": {
@@ -12,6 +12,16 @@ const FEATURES = {
     icon: Briefcase,
     title: "Careers at Global Guidelines",
     body: "Open roles for counselors, test trainers and visa officers, with online applications.",
+  },
+  "privacy-policy": {
+    icon: ShieldCheck,
+    title: "Privacy Policy",
+    body: "How we collect, store and protect the personal details and documents you share with us.",
+  },
+  terms: {
+    icon: FileText,
+    title: "Terms of Service",
+    body: "The terms that apply when you use this website and our counseling services.",
   },
 } as const;
 
@@ -35,7 +45,7 @@ export default function ComingSoonPage({ params }: { params: { feature: string }
   const Icon = feature.icon;
 
   return (
-    <div className="py-20 bg-slate-50 min-h-[70vh]">
+    <div className="py-8 md:py-12 lg:py-20 bg-slate-50">
       <div className="max-w-xl mx-auto px-4 text-center space-y-6">
         <div className="w-14 h-14 rounded-2xl bg-brand-navy text-white flex items-center justify-center mx-auto shadow-md">
           <Icon className="w-7 h-7" />

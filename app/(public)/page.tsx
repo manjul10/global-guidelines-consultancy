@@ -100,7 +100,7 @@ export default async function HomePage() {
   const displayTestimonials = testimonials && testimonials.length > 0 ? testimonials : fallbackTestimonials;
 
   return (
-    <div className="space-y-16 pb-20 font-sans">
+    <div className="space-y-10 md:space-y-12 lg:space-y-16 pb-12 lg:pb-20 font-sans">
       {/* 1. CINEMATIC 3D AIRPLANE TAKEOFF & REALISTIC ORBITING EARTH */}
       <HeroTakeoffExperience />
 
@@ -109,36 +109,36 @@ export default async function HomePage() {
 
       {/* 6. POPULAR STUDY ABROAD DESTINATIONS (MINIMAL, HIGH-VALUE GRID) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 border-b border-slate-100 pb-4">
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-3 border-b border-slate-100 pb-4">
+          <div className="text-center lg:text-left">
             <h2 className="text-2xl sm:text-3xl font-black text-[#0F2C59] tracking-tight">
               Popular Study Abroad Destinations
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl mx-auto lg:mx-0">
               Official admissions processing, visa documentation, and post-study work pathways for top global destinations.
             </p>
           </div>
           <Link
             href="/study-abroad"
-            className="text-xs font-bold text-brand-red hover:underline inline-flex items-center space-x-1 self-start sm:self-auto"
+            className="text-xs font-bold text-brand-red hover:underline inline-flex items-center space-x-1 self-center lg:self-auto"
           >
             <span>Compare All 6 Destinations</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {/* USA */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center">
-                <span className="text-3xl">🇺🇸</span>
+                <span className="text-2xl sm:text-3xl">🇺🇸</span>
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
+                <h3 className="text-sm sm:text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
                   United States (USA)
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">F-1 Visa • STEM 3-Year OPT • Merit Scholarships</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-1">F-1 Visa • STEM 3-Year OPT • Merit Scholarships</p>
               </div>
               <ul className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <li className="flex items-center space-x-2">
@@ -151,7 +151,7 @@ export default async function HomePage() {
                 </li>
               </ul>
             </div>
-            <div className="pt-4 mt-4 border-t border-slate-100">
+            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-slate-100">
               <Link
                 href="/universities/usa"
                 className="text-xs font-bold text-[#0F2C59] group-hover:text-brand-red inline-flex items-center space-x-1 transition"
@@ -163,16 +163,16 @@ export default async function HomePage() {
           </div>
 
           {/* UK */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center">
-                <span className="text-3xl">🇬🇧</span>
+                <span className="text-2xl sm:text-3xl">🇬🇧</span>
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
+                <h3 className="text-sm sm:text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
                   United Kingdom (UK)
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">1-Year Masters • 2-Year Graduate PSW • Fast CAS</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-1">1-Year Masters • 2-Year Graduate PSW • Fast CAS</p>
               </div>
               <ul className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <li className="flex items-center space-x-2">
@@ -185,7 +185,7 @@ export default async function HomePage() {
                 </li>
               </ul>
             </div>
-            <div className="pt-4 mt-4 border-t border-slate-100">
+            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-slate-100">
               <Link
                 href="/universities/uk"
                 className="text-xs font-bold text-[#0F2C59] group-hover:text-brand-red inline-flex items-center space-x-1 transition"
@@ -197,16 +197,16 @@ export default async function HomePage() {
           </div>
 
           {/* Australia */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center">
-                <span className="text-3xl">🇦🇺</span>
+                <span className="text-2xl sm:text-3xl">🇦🇺</span>
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
+                <h3 className="text-sm sm:text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
                   Australia
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">Subclass 500 • Genuine Student (GS) Guidance</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-1">Subclass 500 • Genuine Student (GS) Guidance</p>
               </div>
               <ul className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <li className="flex items-center space-x-2">
@@ -219,7 +219,7 @@ export default async function HomePage() {
                 </li>
               </ul>
             </div>
-            <div className="pt-4 mt-4 border-t border-slate-100">
+            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-slate-100">
               <Link
                 href="/universities/australia"
                 className="text-xs font-bold text-[#0F2C59] group-hover:text-brand-red inline-flex items-center space-x-1 transition"
@@ -231,16 +231,16 @@ export default async function HomePage() {
           </div>
 
           {/* New Zealand */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center">
-                <span className="text-3xl">🇳🇿</span>
+                <span className="text-2xl sm:text-3xl">🇳🇿</span>
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
+                <h3 className="text-sm sm:text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
                   New Zealand
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">Fee Paying Student Visa • Post-Study Work Visa</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-1">Fee Paying Student Visa • Post-Study Work Visa</p>
               </div>
               <ul className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <li className="flex items-center space-x-2">
@@ -253,7 +253,7 @@ export default async function HomePage() {
                 </li>
               </ul>
             </div>
-            <div className="pt-4 mt-4 border-t border-slate-100">
+            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-slate-100">
               <Link
                 href="/universities/new-zealand"
                 className="text-xs font-bold text-[#0F2C59] group-hover:text-brand-red inline-flex items-center space-x-1 transition"
@@ -265,16 +265,16 @@ export default async function HomePage() {
           </div>
 
           {/* Canada */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center">
-                <span className="text-3xl">🇨🇦</span>
+                <span className="text-2xl sm:text-3xl">🇨🇦</span>
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
+                <h3 className="text-sm sm:text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
                   Canada
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">PAL Verified • Post-Graduation Work Permit (PGWP)</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-1">PAL Verified • Post-Graduation Work Permit (PGWP)</p>
               </div>
               <ul className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <li className="flex items-center space-x-2">
@@ -287,7 +287,7 @@ export default async function HomePage() {
                 </li>
               </ul>
             </div>
-            <div className="pt-4 mt-4 border-t border-slate-100">
+            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-slate-100">
               <Link
                 href="/universities/canada"
                 className="text-xs font-bold text-[#0F2C59] group-hover:text-brand-red inline-flex items-center space-x-1 transition"
@@ -299,16 +299,16 @@ export default async function HomePage() {
           </div>
 
           {/* Europe */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-xl transition group flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center">
-                <span className="text-3xl">🇪🇺</span>
+                <span className="text-2xl sm:text-3xl">🇪🇺</span>
               </div>
               <div>
-                <h3 className="text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
+                <h3 className="text-sm sm:text-lg font-black text-[#0F2C59] group-hover:text-brand-red transition">
                   Europe & Schengen Zone (Germany, France, Finland)
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">Zero / Low Tuition Public Universities • Travel Across 29 Schengen Nations</p>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-1">Zero / Low Tuition Public Universities • Travel Across 29 Schengen Nations</p>
               </div>
               <ul className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <li className="flex items-center space-x-2">
@@ -321,7 +321,7 @@ export default async function HomePage() {
                 </li>
               </ul>
             </div>
-            <div className="pt-4 mt-4 border-t border-slate-100">
+            <div className="pt-3 mt-3 sm:pt-4 sm:mt-4 border-t border-slate-100">
               <Link
                 href="/universities/europe"
                 className="text-xs font-bold text-[#0F2C59] group-hover:text-brand-red inline-flex items-center space-x-1 transition"

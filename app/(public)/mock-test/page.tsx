@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   const student = await getCurrentStudent();
   return (
-    <div className="py-16 bg-slate-50 min-h-screen">
+    <div className="py-10 md:py-12 lg:py-16 bg-slate-50">
       <div className="max-w-2xl mx-auto px-4 space-y-8">
         <div className="text-center space-y-3">
           <span className="text-brand-red font-bold text-xs uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full">Book a Mock Test</span>
